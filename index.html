@@ -585,7 +585,9 @@
 
       </div>
 
-      <div class="rounded-2xl border border-coop-100 bg-coop-50/50 p-6">
+      <ul id="board-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4" data-i18n-aria-label="org_board"></ul>
+
+      <div class="mt-8 rounded-2xl border border-coop-100 bg-coop-50/50 p-6">
         <p class="text-sm text-gray-700 leading-relaxed" data-i18n="org_current_info">Current board, staff, and governance documents are not published here. Contact the office for approved, up-to-date information.</p>
         <a href="mailto:info@visionsaccos.org.np" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-coop-700 hover:text-coop-900">
           <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
@@ -819,13 +821,18 @@
         member_desk_tag: 'Member information',
         member_desk_desc: 'For member services, document requirements, and current office hours, contact the cooperative before visiting.',
         services_kicker: 'Products & Services',
-        services_title: 'Ask about current products and services',
-        services_sub: 'Ask the cooperative which products and services are currently available, and confirm their terms before making a decision.',
-        tab_savings: 'Savings',
+        services_title: 'Savings account types and member services',
+        services_sub: 'These are the cooperative’s listed savings account types. Contact the office to confirm current eligibility, rates, minimum balances, and fees.',
+        tab_savings: 'Savings accounts',
         tab_loans: 'Loans',
         tab_digital: 'Other services',
-        service_savings_title: 'Savings',
-        service_savings_desc: 'Ask about current account options, rates, minimum balances, and fees.',
+        service_account_desc: 'Contact the office to confirm current eligibility and account terms.',
+        service_regular_saving: 'Regular Monthly Savings',
+        service_child_saving: 'Bal Bachat (Child Savings)',
+        service_women_saving: 'Nari Empowerment Savings',
+        service_senior_saving: 'Senior Citizen Savings',
+        service_fixed_deposit: 'Fixed Deposit',
+        service_daily_saving: 'Daily Market Savings',
         service_loans_title: 'Loans',
         service_loans_desc: 'Ask about available loan types, eligibility, interest, fees, and repayment terms.',
         service_other_title: 'Other member services',
@@ -858,8 +865,8 @@
         sav_earned: 'Interest Earned',
         org_kicker: 'Organization & Governance',
         org_title: 'Organization and governance',
-        org_sub: 'For current committee, staff, and governance information, please contact the cooperative office.',
-        org_current_info: 'Current board, staff, and governance documents are not published here. Contact the office for approved, up-to-date information.',
+        org_sub: 'Meet the cooperative-approved Board of Directors.',
+        org_current_info: 'Names and roles reflect the cooperative-approved board roster. Contact the office to confirm future updates.',
         org_board: 'Board of Directors',
         org_super: 'Account Committee',
         org_mgmt: 'Management',
@@ -961,13 +968,18 @@
         member_desk_tag: 'सदस्य जानकारी',
         member_desk_desc: 'सदस्य सेवा, आवश्यक कागजात र हालको कार्यालय समयका लागि आउनुअघि सहकारीमा सम्पर्क गर्नुहोस्।',
         services_kicker: 'वित्तीय सेवा तथा योजनाहरू',
-        services_title: 'हालका उत्पादन तथा सेवाबारे सोध्नुहोस्',
-        services_sub: 'हाल कुन उत्पादन तथा सेवा उपलब्ध छन् भनी सोध्नुहोस् र निर्णय गर्नुअघि तिनका शर्त पुष्टि गर्नुहोस्।',
-        tab_savings: 'बचत योजना',
+        services_title: 'बचत खाताका प्रकार तथा सदस्य सेवाहरू',
+        services_sub: 'यी सहकारीले प्रकाशित गरेका बचत खाताका प्रकार हुन्। हालको योग्यता, ब्याजदर, न्यूनतम मौज्दात र शुल्क कार्यालयमा पुष्टि गर्नुहोस्।',
+        tab_savings: 'बचत खाताहरू',
         tab_loans: 'ऋण सेवा',
         tab_digital: 'अन्य सेवाहरू',
-        service_savings_title: 'बचत',
-        service_savings_desc: 'हालका खाता विकल्प, ब्याजदर, न्यूनतम मौज्दात र शुल्कबारे सोध्नुहोस्।',
+        service_account_desc: 'हालको योग्यता र खाता सर्त पुष्टि गर्न कार्यालयमा सम्पर्क गर्नुहोस्।',
+        service_regular_saving: 'नियमित मासिक बचत',
+        service_child_saving: 'बाल बचत',
+        service_women_saving: 'नारी सशक्तीकरण बचत',
+        service_senior_saving: 'जेष्ठ नागरिक बचत',
+        service_fixed_deposit: 'मुद्दती निक्षेप',
+        service_daily_saving: 'दैनिक खुत्रुके बचत',
         service_loans_title: 'ऋण',
         service_loans_desc: 'उपलब्ध ऋण प्रकार, योग्यता, ब्याज, शुल्क र भुक्तानी शर्तबारे सोध्नुहोस्।',
         service_other_title: 'अन्य सदस्य सेवाहरू',
@@ -1000,8 +1012,8 @@
         sav_earned: 'आर्जित ब्याज',
         org_kicker: 'सङ्गठन तथा सुशासन',
         org_title: 'सङ्गठन तथा सुशासन',
-        org_sub: 'हालको समिति, कर्मचारी तथा सुशासनसम्बन्धी जानकारीका लागि सहकारी कार्यालयमा सम्पर्क गर्नुहोस्।',
-        org_current_info: 'हालको सञ्चालक समिति, कर्मचारी र सुशासन कागजात यहाँ प्रकाशित छैनन्। स्वीकृत र अद्यावधिक जानकारीका लागि कार्यालयमा सम्पर्क गर्नुहोस्।',
+        org_sub: 'सहकारीद्वारा स्वीकृत सञ्चालक समितिका सदस्यहरू।',
+        org_current_info: 'नाम र पद सहकारीद्वारा स्वीकृत सञ्चालक समितिको विवरणअनुसार राखिएका छन्। अद्यावधिक जानकारीका लागि कार्यालयमा पुष्टि गर्नुहोस्।',
         org_board: 'सञ्चालक समिति',
         org_super: 'लेखा सुपरिवेक्षण समिति',
         org_mgmt: 'व्यवस्थापन समूह',
@@ -1052,10 +1064,30 @@
 
     // ---------- Service Categories ----------
     const servicesData = {
-      savings: [{ icon: 'piggy-bank', titleKey: 'service_savings_title', descriptionKey: 'service_savings_desc' }],
+      savings: [
+        { icon: 'calendar-check', titleKey: 'service_regular_saving', descriptionKey: 'service_account_desc' },
+        { icon: 'graduation-cap', titleKey: 'service_child_saving', descriptionKey: 'service_account_desc' },
+        { icon: 'heart-handshake', titleKey: 'service_women_saving', descriptionKey: 'service_account_desc' },
+        { icon: 'shield-check', titleKey: 'service_senior_saving', descriptionKey: 'service_account_desc' },
+        { icon: 'lock-keyhole', titleKey: 'service_fixed_deposit', descriptionKey: 'service_account_desc' },
+        { icon: 'coins', titleKey: 'service_daily_saving', descriptionKey: 'service_account_desc' }
+      ],
       loans: [{ icon: 'landmark', titleKey: 'service_loans_title', descriptionKey: 'service_loans_desc' }],
       digital: [{ icon: 'circle-help', titleKey: 'service_other_title', descriptionKey: 'service_other_desc' }]
     };
+
+    const boardMembers = [
+      { initials: 'BP', nameEn: 'Bidur Pokhrel', nameNe: 'विदुर पोखरेल', roleEn: 'Chairperson', roleNe: 'अध्यक्ष' },
+      { initials: 'RP', nameEn: 'Rabindra Pokhrel', nameNe: 'रविन्द्र पोखरेल', roleEn: 'Vice-Chairperson', roleNe: 'उपाध्यक्ष' },
+      { initials: 'BP', nameEn: 'Badri Paudel', nameNe: 'बद्री पौडेल', roleEn: 'Secretary', roleNe: 'सचिव' },
+      { initials: 'BK', nameEn: 'Bhakta Kumari Karki', nameNe: 'भक्त कुमारी कार्की', roleEn: 'Joint Secretary', roleNe: 'सहसचिव' },
+      { initials: 'RB', nameEn: 'Ramesh Bhujel', nameNe: 'रमेश भुजेल', roleEn: 'Treasurer', roleNe: 'कोषाध्यक्ष' },
+      { initials: 'RR', nameEn: 'Ram Bahadur Ray Chhetri', nameNe: 'रामबहादुर राय क्षेत्री', roleEn: 'Board Member', roleNe: 'सदस्य' },
+      { initials: 'TB', nameEn: 'Tara Kumari Bhandari', nameNe: 'ताराकुमारी भण्डारी', roleEn: 'Board Member', roleNe: 'सदस्य' },
+      { initials: 'SK', nameEn: 'Sita Karki', nameNe: 'सीता कार्की', roleEn: 'Board Member', roleNe: 'सदस्य' },
+      { initials: 'AT', nameEn: 'Aakriti Tamang', nameNe: 'आकृति तामाङ', roleEn: 'Board Member', roleNe: 'सदस्य' },
+      { initials: 'GP', nameEn: 'Geeta Pokhrel', nameNe: 'गीता पोखरेल', roleEn: 'Board Member', roleNe: 'सदस्य' }
+    ];
 
     // ---------- Application State ----------
     const state = {
@@ -1102,6 +1134,7 @@
         btnEn.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer text-coop-100 hover:text-white';
       }
       renderServices();
+      renderBoardMembers();
       renderNotices();
       updateSavingsLabels();
     }
@@ -1127,6 +1160,23 @@
         `;
       }).join('');
       lucide.createIcons();
+    }
+
+    function renderBoardMembers() {
+      const grid = document.getElementById('board-grid');
+      grid.innerHTML = boardMembers.map((member) => {
+        const name = state.lang === 'ne' ? member.nameNe : member.nameEn;
+        const role = state.lang === 'ne' ? member.roleNe : member.roleEn;
+        return `
+          <li class="rounded-2xl border border-coop-100 bg-white p-5 flex items-center gap-4">
+            <span class="w-12 h-12 rounded-full bg-coop-100 text-coop-800 font-bold text-sm flex items-center justify-center shrink-0" aria-hidden="true">${member.initials}</span>
+            <span class="min-w-0">
+              <span class="block font-bold text-coop-950">${name}</span>
+              <span class="block text-sm text-coop-700 mt-1">${role}</span>
+            </span>
+          </li>
+        `;
+      }).join('');
     }
 
     function renderNotices() {
