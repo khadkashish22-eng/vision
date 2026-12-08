@@ -17,6 +17,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    html {
+      scroll-padding-top: 6rem;
+    }
     body {
       font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
       background-color: #f8fbf9;
@@ -35,6 +38,18 @@
     input[type="range"] {
       accent-color: #197d57;
     }
+    :focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #fff !important; }
@@ -42,6 +57,7 @@
   </style>
 </head>
 <body class="antialiased overflow-x-hidden">
+  <a href="#home" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-semibold focus:text-coop-950 shadow-lg" data-i18n="skip_main">Skip to main content</a>
 
   <!-- Top Utility Bar (Bagmati PROSCUN style) -->
   <div class="bg-coop-900 text-white text-xs sm:text-sm no-print">
@@ -53,7 +69,7 @@
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5">
           <i data-lucide="clock" class="w-3.5 h-3.5 text-gold-500"></i>
-          <span data-i18n="top_hours">Sun–Fri: 10:00 AM – 5:00 PM</span>
+          <span data-i18n="top_hours">Contact the office to confirm current opening hours</span>
         </span>
         <a href="mailto:info@visionsaccos.org.np" class="hidden sm:inline-flex items-center gap-1.5 hover:text-white">
           <i data-lucide="mail" class="w-3.5 h-3.5 text-gold-500"></i>
@@ -66,8 +82,8 @@
           <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
         </button>
         <div class="inline-flex items-center bg-coop-800 rounded-full p-0.5 border border-coop-700" role="group" aria-label="Language switcher">
-          <button id="lang-en" type="button" class="px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white text-coop-900">EN</button>
-          <button id="lang-ne" type="button" class="px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer text-coop-100 hover:text-white">नेपाली</button>
+          <button id="lang-en" type="button" aria-pressed="true" class="px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white text-coop-900">EN</button>
+          <button id="lang-ne" type="button" aria-pressed="false" class="px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer text-coop-100 hover:text-white">नेपाली</button>
         </div>
       </div>
     </div>
@@ -88,7 +104,7 @@
           </div>
           <div class="leading-tight">
             <div class="font-extrabold text-coop-900 text-sm sm:text-base tracking-tight" data-i18n="brand_name">Vision SACCOS</div>
-            <div class="text-[11px] sm:text-xs text-coop-600 font-medium" data-i18n="brand_sub">Est. 2053 BS • Tamakoshi-3, Jafe</div>
+            <div class="text-[11px] sm:text-xs text-coop-600 font-medium" data-i18n="brand_sub">Tamakoshi-3, Jafe</div>
           </div>
         </a>
 
@@ -99,7 +115,7 @@
           <a href="#services" class="px-3 py-2 rounded-lg hover:bg-coop-50 hover:text-coop-700 transition" data-i18n="nav_services">Services</a>
           <a href="#calculators" class="px-3 py-2 rounded-lg hover:bg-coop-50 hover:text-coop-700 transition" data-i18n="nav_calc">Calculators</a>
           <a href="#governance" class="px-3 py-2 rounded-lg hover:bg-coop-50 hover:text-coop-700 transition" data-i18n="nav_org">Organization</a>
-          <a href="#notices" class="px-3 py-2 rounded-lg hover:bg-coop-50 hover:text-coop-700 transition" data-i18n="nav_notices">Notices &amp; Forms</a>
+          <a href="#notices" class="px-3 py-2 rounded-lg hover:bg-coop-50 hover:text-coop-700 transition" data-i18n="nav_notices">Official information</a>
           <a href="#contact" class="px-3 py-2 rounded-lg hover:bg-coop-50 hover:text-coop-700 transition" data-i18n="nav_contact">Contact</a>
         </nav>
 
@@ -109,7 +125,7 @@
             <i data-lucide="user-plus" class="w-4 h-4"></i>
             <span data-i18n="nav_join">Membership Information</span>
           </button>
-          <button id="btn-mobile-menu" type="button" class="lg:hidden p-2 rounded-xl border border-coop-200 text-coop-800 hover:bg-coop-50 transition cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <button id="btn-mobile-menu" type="button" class="lg:hidden p-2 rounded-xl border border-coop-200 text-coop-800 hover:bg-coop-50 transition cursor-pointer" aria-label="Open menu" data-i18n-aria-label="menu_open" aria-expanded="false" aria-controls="mobile-menu">
             <i data-lucide="menu" class="w-5 h-5"></i>
           </button>
         </div>
@@ -123,7 +139,7 @@
       <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-coop-50" data-i18n="nav_services">Services</a>
       <a href="#calculators" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-coop-50" data-i18n="nav_calc">Calculators</a>
       <a href="#governance" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-coop-50" data-i18n="nav_org">Organization</a>
-      <a href="#notices" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-coop-50" data-i18n="nav_notices">Notices &amp; Forms</a>
+      <a href="#notices" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-coop-50" data-i18n="nav_notices">Official information</a>
       <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-gray-800 hover:bg-coop-50" data-i18n="nav_contact">Contact</a>
       <div class="pt-2">
         <button id="btn-join-mobile" type="button" class="w-full inline-flex items-center justify-center gap-2 bg-coop-700 hover:bg-coop-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition cursor-pointer">
@@ -134,28 +150,26 @@
     </div>
   </header>
 
-  <!-- Latest Notice Banner -->
+  <!-- Current information reminder -->
   <div class="bg-coop-50 border-b border-coop-100 no-print">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-3 text-xs sm:text-sm">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="shrink-0 bg-coop-700 text-white font-bold px-2.5 py-0.5 rounded-md text-[11px] uppercase tracking-wider" data-i18n="ticker_label">Notice</span>
-        <button id="btn-ticker-open" type="button" class="truncate text-coop-900 hover:text-coop-700 font-medium text-left cursor-pointer underline-offset-2 hover:underline" data-i18n="ticker_text">
-          Annual KYM Update &amp; Share Dividend Notice for FY 2082/83 — Update your member details at the Jafe office.
-        </button>
+        <span class="shrink-0 bg-coop-700 text-white font-bold px-2.5 py-0.5 rounded-md text-[11px] uppercase tracking-wider" data-i18n="info_label">Information</span>
+        <span class="truncate text-coop-900 font-medium" data-i18n="info_notice">For current rates, services, notices, and office hours, contact the cooperative.</span>
       </div>
-      <a href="#notices" class="shrink-0 text-coop-700 hover:text-coop-900 font-semibold text-xs inline-flex items-center gap-1">
-        <span data-i18n="ticker_all">All Notices</span>
+      <a href="#contact" class="shrink-0 text-coop-700 hover:text-coop-900 font-semibold text-xs inline-flex items-center gap-1">
+        <span data-i18n="info_contact">Contact office</span>
         <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
       </a>
     </div>
   </div>
 
   <!-- Hero Section -->
-  <section id="home" class="relative overflow-hidden">
+  <section id="home" tabindex="-1" class="relative overflow-hidden">
     <div class="relative min-h-[480px] sm:min-h-[540px] flex items-center">
       <img
         src="./assets/photo-1.webp"
-        alt="Tamakoshi River Valley and Gaurishankar Himalayan Peaks in Dolakha, Nepal"
+        alt="A scenic mountain valley"
         class="absolute inset-0 w-full h-full object-cover object-center"
       / loading="eager" fetchpriority="high" decoding="async">
       <div class="absolute inset-0 hero-gradient"></div>
@@ -164,16 +178,16 @@
         <div class="grid lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 text-white space-y-5">
             <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur border border-white/25 rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-medium text-coop-50">
-              <i data-lucide="shield-check" class="w-4 h-4 text-gold-500"></i>
-              <span data-i18n="hero_badge">Est. Bhadra 2053 BS • NCRA Approved • NEFSCUN #1067 • Tamakoshi-3, Jafe</span>
+              <i data-lucide="map-pin" class="w-4 h-4 text-gold-500" aria-hidden="true"></i>
+              <span data-i18n="hero_badge">Tamakoshi-3, Jafe, Dolakha</span>
             </div>
 
             <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight" data-i18n="hero_title">
-              Vision Saving &amp; Credit Co-operative — Serving Tamakoshi-3 Since 2053 BS
+              Vision Saving &amp; Credit Co-operative
             </h1>
 
             <p class="text-base sm:text-lg text-coop-100 max-w-2xl leading-relaxed" data-i18n="hero_desc">
-              Empowering farmers, entrepreneurs, women's groups, and households across Tamakoshi Rural Municipality Ward No. 3 with transparent savings, fair-rate loans, and hassle-free remittance.
+              Located in Tamakoshi-3, Jafe, Dolakha. Contact the cooperative for current services, membership information, and official updates.
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
@@ -193,8 +207,8 @@
             <div class="bg-white/95 backdrop-blur rounded-2xl p-5 sm:p-6 shadow-2xl border border-white/60">
               <div class="flex items-center justify-between mb-4">
                 <div>
-                  <h2 class="text-base font-bold text-coop-900" data-i18n="quick_title">Quick Member Actions</h2>
-                  <p class="text-xs text-gray-500" data-i18n="quick_sub">Everything you need in one tap</p>
+                  <h2 class="text-base font-bold text-coop-900" data-i18n="quick_title">Member information and tools</h2>
+                          <p class="text-xs text-gray-500" data-i18n="quick_sub">Common information and tools</p>
                 </div>
                 <span class="text-[11px] font-semibold bg-coop-100 text-coop-800 px-2.5 py-1 rounded-full" data-i18n="quick_tag">Easy UI</span>
               </div>
@@ -206,12 +220,12 @@
                   <span class="text-sm font-semibold text-coop-950" data-i18n="qa_kym">KYM Update</span>
                   <span class="text-[11px] text-gray-600" data-i18n="qa_kym_sub">Visit the Jafe office</span>
                 </button>
-                <a href="#services" class="flex flex-col items-start gap-2 p-3.5 rounded-xl bg-gold-50 hover:bg-gold-100 border border-gold-100 transition text-left">
+                <a href="#contact" class="flex flex-col items-start gap-2 p-3.5 rounded-xl bg-gold-50 hover:bg-gold-100 border border-gold-100 transition text-left">
                   <div class="w-9 h-9 rounded-lg bg-gold-600 text-white flex items-center justify-center">
                     <i data-lucide="piggy-bank" class="w-4 h-4"></i>
                   </div>
-                  <span class="text-sm font-semibold text-coop-950" data-i18n="qa_rates">Saving Rates</span>
-                  <span class="text-[11px] text-gray-600" data-i18n="qa_rates_sub">Up to 10.5% p.a.</span>
+                  <span class="text-sm font-semibold text-coop-950" data-i18n="qa_rates">Current rates</span>
+                  <span class="text-[11px] text-gray-600" data-i18n="qa_rates_sub">Confirm directly with the office</span>
                 </a>
                 <a href="#calculators" class="flex flex-col items-start gap-2 p-3.5 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-100 transition text-left">
                   <div class="w-9 h-9 rounded-lg bg-blue-700 text-white flex items-center justify-center">
@@ -220,12 +234,12 @@
                   <span class="text-sm font-semibold text-coop-950" data-i18n="qa_emi">Loan EMI Tool</span>
                   <span class="text-[11px] text-gray-600" data-i18n="qa_emi_sub">Instant estimate</span>
                 </a>
-                <button type="button" data-quick-action="form-membership" class="quick-action-btn flex flex-col items-start gap-2 p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 transition text-left cursor-pointer">
+                <button type="button" data-quick-action="kym" class="quick-action-btn flex flex-col items-start gap-2 p-3.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 transition text-left cursor-pointer">
                   <div class="w-9 h-9 rounded-lg bg-emerald-700 text-white flex items-center justify-center">
                     <i data-lucide="printer" class="w-4 h-4"></i>
                   </div>
-                  <span class="text-sm font-semibold text-coop-950" data-i18n="qa_forms">Print Forms</span>
-                  <span class="text-[11px] text-gray-600" data-i18n="qa_forms_sub">Membership &amp; Loan</span>
+                  <span class="text-sm font-semibold text-coop-950" data-i18n="qa_forms">Official forms</span>
+                  <span class="text-[11px] text-gray-600" data-i18n="qa_forms_sub">Request current forms from the office</span>
                 </button>
               </div>
             </div>
@@ -234,51 +248,11 @@
       </div>
     </div>
 
-    <!-- Snapshot Metrics Strip -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 relative z-10">
       <div class="bg-white rounded-2xl shadow-lg border border-coop-100 p-5 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-gray-100">
-          <span class="text-xs font-semibold uppercase tracking-wider text-coop-700" data-i18n="stats_heading">Verified Institutional Milestones &amp; Affiliations</span>
-          <span class="text-xs text-gray-500" data-i18n="stats_period">Vision SACCOS • Tamakoshi-3, Jafe, Dolakha</span>
-        </div>
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-coop-50 text-coop-700 flex items-center justify-center shrink-0">
-              <i data-lucide="users" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-coop-950">2053 BS</div>
-              <div class="text-xs sm:text-sm text-gray-600" data-i18n="stat_members">Established (Bhadra)</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-gold-50 text-gold-600 flex items-center justify-center shrink-0">
-              <i data-lucide="landmark" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-coop-950">NPR 13.30 Cr</div>
-              <div class="text-xs sm:text-sm text-gray-600" data-i18n="stat_share">Total Capital (24th AGM)</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
-              <i data-lucide="wallet" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-coop-950">#1067</div>
-              <div class="text-xs sm:text-sm text-gray-600" data-i18n="stat_savings">NEFSCUN Member No.</div>
-            </div>
-          </div>
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0">
-              <i data-lucide="trending-up" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div class="text-xl sm:text-2xl font-extrabold text-coop-950">NCRA &amp; CURBS</div>
-              <div class="text-xs sm:text-sm text-gray-600" data-i18n="stat_loans">Approved &amp; Supervised</div>
-            </div>
-          </div>
-        </div>
+        <p class="text-sm sm:text-base text-gray-700 leading-relaxed" data-i18n="official_info_note">
+          Product details, rates, eligibility, fees, and regulatory information can change. Please confirm current terms directly with the cooperative before making a financial decision.
+        </p>
       </div>
     </div>
   </section>
@@ -290,7 +264,7 @@
         <div class="lg:col-span-6 space-y-5">
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full" data-i18n="about_kicker">About Our Cooperative</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-coop-950 tracking-tight" data-i18n="about_title">
-            Rooted in Jafe, Serving Tamakoshi-3 with Cooperative Values
+            About the Cooperative
           </h2>
           <p class="text-gray-600 leading-relaxed text-sm sm:text-base" data-i18n="about_p1">
             Established to bring reliable, member-owned financial services closer to home in Tamakoshi Rural Municipality Ward No. 3 (Jafe), Dolakha, our cooperative helps local families save safely, invest in modern agriculture and livestock, and grow small enterprises without leaving the community.
@@ -306,7 +280,7 @@
               </div>
               <h3 class="font-bold text-coop-950 mb-1.5" data-i18n="vision_title">Our Vision</h3>
               <p class="text-xs sm:text-sm text-gray-600 leading-relaxed" data-i18n="vision_desc">
-                To be the most trusted, financially resilient, and member-friendly cooperative strengthening rural prosperity across Dolakha.
+                For the cooperative’s approved history and profile, please contact the office.
               </p>
             </div>
             <div class="bg-white rounded-2xl p-5 border border-coop-100 shadow-sm">
@@ -315,7 +289,7 @@
               </div>
               <h3 class="font-bold text-coop-950 mb-1.5" data-i18n="mission_title">Our Mission</h3>
               <p class="text-xs sm:text-sm text-gray-600 leading-relaxed" data-i18n="mission_desc">
-                Deliver accessible savings, affordable production loans, digital financial literacy, and dignified community service to every household.
+                Ask the office which member services are currently available and what terms apply.
               </p>
             </div>
           </div>
@@ -327,12 +301,12 @@
             <div class="rounded-2xl overflow-hidden shadow-md border border-coop-100 bg-white">
               <img
                 src="./assets/photo-2.webp"
-                alt="Farmers and community members in Dolakha hills"
+                alt="People working in a hillside field"
                 class="w-full h-56 object-cover"
               / loading="lazy" decoding="async">
               <div class="p-4">
-                <div class="text-xs font-bold text-coop-700 uppercase" data-i18n="img1_tag">Local Livelihoods</div>
-                <p class="text-sm font-semibold text-coop-950 mt-0.5" data-i18n="img1_cap">Supporting Agriculture &amp; Livestock in Jafe</p>
+                <div class="text-xs font-bold text-coop-700 uppercase" data-i18n="img1_tag">Community</div>
+                <p class="text-sm font-semibold text-coop-950 mt-0.5" data-i18n="img1_cap">Local landscape</p>
               </div>
             </div>
             <div class="bg-coop-900 text-white rounded-2xl p-5 shadow-md">
@@ -349,18 +323,18 @@
             <div class="rounded-2xl overflow-hidden shadow-md border border-coop-100 bg-white">
               <img
                 src="./assets/photo-3.webp"
-                alt="Friendly staff serving a cooperative member at the service counter"
+                alt="People speaking across a service counter"
                 class="w-full h-56 object-cover"
               / loading="lazy" decoding="async">
               <div class="p-4">
-                <div class="text-xs font-bold text-gold-700 uppercase" data-i18n="img2_tag">Member Desk</div>
-                <p class="text-sm font-semibold text-coop-950 mt-0.5" data-i18n="img2_cap">Fast Passbook, QR &amp; Remittance Service</p>
+                <div class="text-xs font-bold text-gold-700 uppercase" data-i18n="img2_tag">Member information</div>
+                <p class="text-sm font-semibold text-coop-950 mt-0.5" data-i18n="img2_cap">Member services</p>
               </div>
             </div>
             <div class="bg-gold-50 border border-gold-100 rounded-2xl p-5">
-              <div class="text-xs font-bold text-gold-700 uppercase tracking-wider mb-1" data-i18n="member_desk_tag">Easy Counter Support</div>
+              <div class="text-xs font-bold text-gold-700 uppercase tracking-wider mb-1" data-i18n="member_desk_tag">Member information</div>
               <p class="text-xs sm:text-sm text-gray-700" data-i18n="member_desk_desc">
-                Need help with KYM, passbooks, or mobile SMS alerts? Our Tamakoshi-3 desk assists walk-in members Sunday through Friday.
+                For member services, document requirements, and current office hours, contact the cooperative before visiting.
               </p>
             </div>
           </div>
@@ -375,19 +349,19 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div class="max-w-2xl">
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full mb-3" data-i18n="services_kicker">Products &amp; Services</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold text-coop-950 tracking-tight" data-i18n="services_title">
-            Clear Savings, Fair Loans &amp; Modern Member Services
+          <h2 id="services-title" class="text-2xl sm:text-4xl font-extrabold text-coop-950 tracking-tight" data-i18n="services_title">
+            Ask about current products and services
           </h2>
           <p class="text-gray-600 mt-2 text-sm sm:text-base" data-i18n="services_sub">
-            Switch between Savings, Loans, and Remittance &amp; Digital services below. Rates shown are illustrative cooperative rates ready to update.
+            Ask the cooperative which products and services are currently available, and confirm their terms before making a decision.
           </p>
         </div>
 
         <!-- Category Tabs -->
-        <div class="inline-flex bg-coop-50 p-1.5 rounded-2xl border border-coop-100 self-start md:self-auto" role="tablist">
-          <button type="button" data-service-tab="savings" class="service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-coop-700 text-white shadow-sm" data-i18n="tab_savings">Savings</button>
-          <button type="button" data-service-tab="loans" class="service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="tab_loans">Loans</button>
-          <button type="button" data-service-tab="digital" class="service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="tab_digital">Remittance &amp; Digital</button>
+        <div class="inline-flex bg-coop-50 p-1.5 rounded-2xl border border-coop-100 self-start md:self-auto" role="group" aria-labelledby="services-title">
+          <button type="button" data-service-tab="savings" aria-pressed="true" class="service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-coop-700 text-white shadow-sm" data-i18n="tab_savings">Savings</button>
+          <button type="button" data-service-tab="loans" aria-pressed="false" class="service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="tab_loans">Loans</button>
+          <button type="button" data-service-tab="digital" aria-pressed="false" class="service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="tab_digital">Other services</button>
         </div>
       </div>
 
@@ -401,7 +375,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full mb-3" data-i18n="calc_kicker">Easy Planning Tools</span>
-        <h2 class="text-2xl sm:text-4xl font-extrabold text-coop-950 tracking-tight" data-i18n="calc_title">
+        <h2 id="calc-title" class="text-2xl sm:text-4xl font-extrabold text-coop-950 tracking-tight" data-i18n="calc_title">
           Loan EMI &amp; Savings Maturity Calculator
         </h2>
         <p class="text-gray-600 mt-2 text-sm sm:text-base" data-i18n="calc_sub">
@@ -411,28 +385,19 @@
 
       <div class="bg-white rounded-3xl shadow-lg border border-coop-100 overflow-hidden">
         <!-- Calculator Mode Switch -->
-        <div class="flex border-b border-coop-100 bg-coop-50/70">
-          <button id="calc-tab-emi" type="button" class="flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer bg-white text-coop-800 border-b-2 border-coop-700" data-i18n="calc_tab_emi">
+        <div class="flex border-b border-coop-100 bg-coop-50/70" role="group" aria-labelledby="calc-title">
+          <button id="calc-tab-emi" type="button" aria-pressed="true" class="flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer bg-white text-coop-800 border-b-2 border-coop-700" data-i18n="calc_tab_emi">
             Loan EMI Calculator
           </button>
-          <button id="calc-tab-savings" type="button" class="flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer text-gray-600 hover:text-coop-800" data-i18n="calc_tab_savings">
-            Savings &amp; FD Calculator
+          <button id="calc-tab-savings" type="button" aria-pressed="false" class="flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer text-gray-600 hover:text-coop-800" data-i18n="calc_tab_savings">
+            Savings Calculator
           </button>
         </div>
 
         <!-- EMI Panel -->
         <div id="panel-emi" class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7 space-y-6">
-            <!-- Quick Loan Presets -->
-            <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2.5" data-i18n="emi_preset_label">Quick Scheme Presets</div>
-              <div class="flex flex-wrap gap-2">
-                <button type="button" data-emi-preset="agri" class="emi-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-coop-700 text-white border-coop-700" data-i18n="preset_agri">Agriculture (11.5%)</button>
-                <button type="button" data-emi-preset="business" class="emi-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-gray-700 border-gray-200 hover:border-coop-400" data-i18n="preset_biz">Micro-Enterprise (13.5%)</button>
-                <button type="button" data-emi-preset="home" class="emi-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-gray-700 border-gray-200 hover:border-coop-400" data-i18n="preset_home">Home / Land (12.5%)</button>
-                <button type="button" data-emi-preset="foreign" class="emi-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-gray-700 border-gray-200 hover:border-coop-400" data-i18n="preset_foreign">Foreign Employment (14.0%)</button>
-              </div>
-            </div>
+            <p class="text-xs text-gray-600" data-i18n="emi_preset_label">Example only — use a rate provided by the cooperative</p>
 
             <!-- Loan Amount -->
             <div>
@@ -452,13 +417,13 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <label for="emi-rate" class="text-sm font-semibold text-gray-800" data-i18n="emi_rate_label">Annual Interest Rate (%)</label>
-                <span id="emi-rate-display" class="text-sm font-extrabold text-coop-800 bg-coop-50 px-3 py-1 rounded-lg">11.5%</span>
+                <span id="emi-rate-display" class="text-sm font-extrabold text-coop-800 bg-coop-50 px-3 py-1 rounded-lg">0.0%</span>
               </div>
-              <input id="emi-rate" type="range" min="6" max="18" step="0.25" value="11.5" class="w-full h-2 bg-coop-100 rounded-lg cursor-pointer" />
+              <input id="emi-rate" type="range" min="0" max="30" step="0.25" value="0" class="w-full h-2 bg-coop-100 rounded-lg cursor-pointer" />
               <div class="flex justify-between text-[11px] text-gray-400 mt-1">
-                <span>6%</span>
-                <span>12%</span>
-                <span>18%</span>
+                <span>0%</span>
+                <span>15%</span>
+                <span>30%</span>
               </div>
             </div>
 
@@ -478,7 +443,7 @@
 
             <!-- Toggle Schedule -->
             <div class="pt-2 flex flex-wrap items-center gap-3">
-              <button id="btn-toggle-schedule" type="button" class="inline-flex items-center gap-2 text-sm font-semibold text-coop-700 hover:text-coop-900 bg-coop-50 hover:bg-coop-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
+              <button id="btn-toggle-schedule" type="button" aria-expanded="false" class="inline-flex items-center gap-2 text-sm font-semibold text-coop-700 hover:text-coop-900 bg-coop-50 hover:bg-coop-100 px-4 py-2.5 rounded-xl transition cursor-pointer">
                 <i data-lucide="table-2" class="w-4 h-4"></i>
                 <span data-i18n="emi_toggle_sched">View Yearly Schedule</span>
               </button>
@@ -510,16 +475,16 @@
           <div class="lg:col-span-5 bg-coop-50/70 rounded-2xl p-6 border border-coop-100 space-y-5">
             <div class="text-center pb-4 border-b border-coop-100">
               <div class="text-xs font-semibold uppercase tracking-wider text-coop-700" data-i18n="emi_monthly_label">Estimated Monthly EMI</div>
-              <div id="emi-monthly-value" class="text-3xl sm:text-4xl font-extrabold text-coop-950 mt-1">NPR 16,488</div>
+              <div id="emi-monthly-value" aria-live="polite" aria-atomic="true" class="text-3xl sm:text-4xl font-extrabold text-coop-950 mt-1">NPR 13,889</div>
             </div>
             <div class="grid grid-cols-2 gap-3 text-center">
               <div class="bg-white rounded-xl p-3 border border-coop-100">
                 <div class="text-[11px] text-gray-500 font-medium" data-i18n="emi_total_int">Total Interest</div>
-                <div id="emi-total-interest" class="text-sm sm:text-base font-bold text-gold-700 mt-0.5">NPR 93,568</div>
+                <div id="emi-total-interest" class="text-sm sm:text-base font-bold text-gold-700 mt-0.5">NPR 0</div>
               </div>
               <div class="bg-white rounded-xl p-3 border border-coop-100">
                 <div class="text-[11px] text-gray-500 font-medium" data-i18n="emi_total_pay">Total Payable</div>
-                <div id="emi-total-payable" class="text-sm sm:text-base font-bold text-coop-900 mt-0.5">NPR 5,93,568</div>
+                <div id="emi-total-payable" class="text-sm sm:text-base font-bold text-coop-900 mt-0.5">NPR 5,00,000</div>
               </div>
             </div>
             <div class="relative h-60 w-full">
@@ -535,7 +500,7 @@
               <div class="text-xs font-semibold uppercase tracking-wider text-gray-500 mb-2.5" data-i18n="sav_mode_label">Deposit Type</div>
               <div class="inline-flex bg-coop-50 p-1 rounded-xl border border-coop-100">
                 <button type="button" data-sav-mode="monthly" class="sav-mode-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer bg-coop-700 text-white" data-i18n="sav_mode_monthly">Monthly Regular Saving</button>
-                <button type="button" data-sav-mode="fd" class="sav-mode-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="sav_mode_fd">Lump Sum Fixed Deposit</button>
+                <button type="button" data-sav-mode="fd" class="sav-mode-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="sav_mode_fd">One-time deposit</button>
               </div>
             </div>
 
@@ -555,13 +520,13 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <label for="sav-rate" class="text-sm font-semibold text-gray-800" data-i18n="sav_rate_label">Expected Annual Return (%)</label>
-                <span id="sav-rate-display" class="text-sm font-extrabold text-coop-800 bg-coop-50 px-3 py-1 rounded-lg">9.0%</span>
+                <span id="sav-rate-display" class="text-sm font-extrabold text-coop-800 bg-coop-50 px-3 py-1 rounded-lg">0.0%</span>
               </div>
-              <input id="sav-rate" type="range" min="5" max="12" step="0.25" value="9.0" class="w-full h-2 bg-coop-100 rounded-lg cursor-pointer" />
+              <input id="sav-rate" type="range" min="0" max="20" step="0.25" value="0" class="w-full h-2 bg-coop-100 rounded-lg cursor-pointer" />
               <div class="flex justify-between text-[11px] text-gray-400 mt-1">
-                <span>5%</span>
-                <span>8.5%</span>
-                <span>12%</span>
+                <span>0%</span>
+                <span>10%</span>
+                <span>20%</span>
               </div>
             </div>
 
@@ -583,7 +548,7 @@
           <div class="lg:col-span-5 bg-coop-50/70 rounded-2xl p-6 border border-coop-100 space-y-5">
             <div class="text-center pb-4 border-b border-coop-100">
               <div class="text-xs font-semibold uppercase tracking-wider text-coop-700" data-i18n="sav_maturity_label">Estimated Maturity Value</div>
-              <div id="sav-maturity-value" class="text-3xl sm:text-4xl font-extrabold text-coop-950 mt-1">NPR 3,77,121</div>
+              <div id="sav-maturity-value" aria-live="polite" aria-atomic="true" class="text-3xl sm:text-4xl font-extrabold text-coop-950 mt-1">NPR 3,00,000</div>
             </div>
             <div class="grid grid-cols-2 gap-3 text-center">
               <div class="bg-white rounded-xl p-3 border border-coop-100">
@@ -592,7 +557,7 @@
               </div>
               <div class="bg-white rounded-xl p-3 border border-coop-100">
                 <div class="text-[11px] text-gray-500 font-medium" data-i18n="sav_earned">Interest Earned</div>
-                <div id="sav-interest-earned" class="text-sm sm:text-base font-bold text-gold-700 mt-0.5">NPR 77,121</div>
+                <div id="sav-interest-earned" class="text-sm sm:text-base font-bold text-gold-700 mt-0.5">NPR 0</div>
               </div>
             </div>
             <div class="relative h-60 w-full">
@@ -618,108 +583,77 @@
           </p>
         </div>
 
-        <div class="inline-flex bg-coop-50 p-1.5 rounded-2xl border border-coop-100 self-start md:self-auto" role="tablist">
-          <button type="button" data-org-tab="board" class="org-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-coop-700 text-white shadow-sm" data-i18n="org_board">Board of Directors</button>
-          <button type="button" data-org-tab="supervisory" class="org-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="org_super">Account Committee</button>
-          <button type="button" data-org-tab="management" class="org-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100" data-i18n="org_mgmt">Management</button>
-        </div>
       </div>
 
-      <!-- Leadership Messages -->
-      <div class="grid md:grid-cols-2 gap-6 mb-10">
-        <div class="bg-coop-50/70 rounded-2xl p-6 border border-coop-100 flex gap-4 items-start">
-          <div class="w-14 h-14 rounded-2xl bg-coop-800 text-white font-bold text-lg flex items-center justify-center shrink-0">CH</div>
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-coop-700" data-i18n="chair_voice">Chairperson's Voice</div>
-            <p class="text-sm text-gray-700 mt-2 leading-relaxed" data-i18n="chair_msg">
-              "Our cooperative exists to turn small, disciplined savings from every household in Tamakoshi-3 into lasting community security and local opportunity. Member trust is our greatest capital."
-            </p>
-            <div class="text-xs font-semibold text-coop-950 mt-3" data-i18n="chair_sig">— Bidur Pokhrel, Chairperson (24th AGM Elected Board)</div>
-          </div>
-        </div>
-        <div class="bg-gold-50/70 rounded-2xl p-6 border border-gold-100 flex gap-4 items-start">
-          <div class="w-14 h-14 rounded-2xl bg-gold-600 text-white font-bold text-lg flex items-center justify-center shrink-0">MG</div>
-          <div>
-            <div class="text-xs font-bold uppercase tracking-wider text-gold-700" data-i18n="mgr_voice">Message from Manager</div>
-            <p class="text-sm text-gray-700 mt-2 leading-relaxed" data-i18n="mgr_msg">
-              "We are simplifying every counter process—from fast KYM updates and transparent EMI schedules to timely remittance payouts—so banking in Jafe feels effortless for every generation."
-            </p>
-            <div class="text-xs font-semibold text-coop-950 mt-3" data-i18n="mgr_sig">— Vision SACCOS Management</div>
-          </div>
-        </div>
+      <div class="rounded-2xl border border-coop-100 bg-coop-50/50 p-6">
+        <p class="text-sm text-gray-700 leading-relaxed" data-i18n="org_current_info">Current board, staff, and governance documents are not published here. Contact the office for approved, up-to-date information.</p>
+        <a href="mailto:info@visionsaccos.org.np" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-coop-700 hover:text-coop-900">
+          <i data-lucide="mail" class="w-4 h-4" aria-hidden="true"></i>
+          <span data-i18n="info_contact">Contact office</span>
+        </a>
       </div>
-
-      <!-- Dynamic Organization Role Cards -->
-      <div id="org-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
     </div>
   </section>
 
   <!-- Notices, AGM & Printable Forms -->
   <section id="notices" class="py-16 sm:py-20">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div class="mb-10">
         <div>
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full mb-3" data-i18n="notices_kicker">Transparency &amp; Downloads</span>
+          <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full mb-3" data-i18n="notices_kicker">Official information</span>
           <h2 class="text-2xl sm:text-4xl font-extrabold text-coop-950 tracking-tight" data-i18n="notices_title">
-            Latest Notices, AGM Reports &amp; Forms
+            Notices and official documents
           </h2>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button type="button" data-notice-filter="all" class="notice-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-coop-700 text-white" data-i18n="nf_all">All</button>
-          <button type="button" data-notice-filter="notice" class="notice-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white border border-coop-200 text-coop-900 hover:bg-coop-50" data-i18n="nf_notice">Notices</button>
-          <button type="button" data-notice-filter="agm" class="notice-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white border border-coop-200 text-coop-900 hover:bg-coop-50" data-i18n="nf_agm">AGM &amp; Reports</button>
-          <button type="button" data-notice-filter="form" class="notice-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white border border-coop-200 text-coop-900 hover:bg-coop-50" data-i18n="nf_form">Printable Forms</button>
         </div>
       </div>
 
-      <div id="notices-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="notices-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" aria-live="polite"></div>
     </div>
   </section>
 
-  <!-- Member FAQ Accordion (Easy UI) -->
+  <!-- Frequently Asked Questions -->
   <section id="faq" class="py-16 bg-white border-t border-coop-100">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-10">
-        <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full mb-3">Quick Answers</span>
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-coop-950 tracking-tight">Frequently Asked Questions</h2>
-        <p class="text-sm text-gray-600 mt-2">Clear answers for members and residents of Tamakoshi-3, Jafe.</p>
+        <span class="inline-block text-xs font-bold uppercase tracking-wider text-coop-700 bg-coop-100 px-3 py-1 rounded-full mb-3" data-i18n="faq_kicker">Member information</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-coop-950 tracking-tight" data-i18n="faq_title">Frequently asked questions</h2>
+        <p class="text-sm text-gray-600 mt-2" data-i18n="faq_sub">Please confirm current requirements and terms with the cooperative.</p>
       </div>
       <div id="faq-list" class="space-y-3">
         <div class="faq-item border border-coop-100 rounded-2xl overflow-hidden bg-coop-50/30">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer">
-            <span>How do I become a member of Vision SACCOS in Tamakoshi-3?</span>
-            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0"></i>
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer" aria-expanded="false" aria-controls="faq-answer-1">
+            <span data-i18n="faq_q1">How can I ask about membership?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0" aria-hidden="true"></i>
           </button>
-          <div class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
-            Any resident of our working area in Tamakoshi Rural Municipality Ward No. 3 (Jafe), Dolakha can inquire about membership by emailing the office or visiting with the required documents. Online membership requests are not available on this website.
+          <div id="faq-answer-1" class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            <span data-i18n="faq_a1">Contact the office for current eligibility, requirements, and application steps. Online membership requests are not available here.</span>
           </div>
         </div>
         <div class="faq-item border border-coop-100 rounded-2xl overflow-hidden bg-coop-50/30">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer">
-            <span>What does NCRA approval and CURBS supervision mean for my savings?</span>
-            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0"></i>
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer" aria-expanded="false" aria-controls="faq-answer-2">
+            <span data-i18n="faq_q2">Where can I confirm current rates and fees?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0" aria-hidden="true"></i>
           </button>
-          <div class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
-            Vision Saving &amp; Credit Co-operative Ltd. is listed on the National Cooperative Regulatory Authority (NCRA) approved registry, is affiliated with NEFSCUN (Member #1067), and participates in the Tamakoshi Cluster CURBS (Risk-Based SACCOS Supervision) program—ensuring disciplined governance and financial monitoring.
+          <div id="faq-answer-2" class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            <span data-i18n="faq_a2">Ask the cooperative for its current, approved schedule. The calculators on this site are examples and are not an offer or guarantee.</span>
           </div>
         </div>
         <div class="faq-item border border-coop-100 rounded-2xl overflow-hidden bg-coop-50/30">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer">
-            <span>What documents are needed for an Agriculture or Livestock Loan?</span>
-            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0"></i>
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer" aria-expanded="false" aria-controls="faq-answer-3">
+            <span data-i18n="faq_q3">Which documents do I need for a service?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0" aria-hidden="true"></i>
           </button>
-          <div class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
-            Active members need a filled Loan Application Form (printable from our Notices &amp; Forms section), citizenship copy, passbook/saving record, a brief farm or livestock plan, and member guarantor or collateral details as per cooperative credit policy.
+          <div id="faq-answer-3" class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            <span data-i18n="faq_a3">Document requirements depend on the service. Contact the office for the current official list; do not email identity or financial documents.</span>
           </div>
         </div>
         <div class="faq-item border border-coop-100 rounded-2xl overflow-hidden bg-coop-50/30">
-          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer">
-            <span>Can I update my KYM details online?</span>
-            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0"></i>
+          <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-sm sm:text-base text-coop-950 hover:bg-coop-50 transition cursor-pointer" aria-expanded="false" aria-controls="faq-answer-4">
+            <span data-i18n="faq_q4">Can I submit membership or KYM details online?</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-coop-700 transition-transform shrink-0" aria-hidden="true"></i>
           </button>
-          <div class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
-            Online KYM updates are not available on this website. Please visit the Jafe office for identity verification; do not email citizenship numbers or member account details.
+          <div id="faq-answer-4" class="faq-body hidden px-5 pb-4 text-sm text-gray-600 leading-relaxed">
+            <span data-i18n="faq_a4">No. This website does not submit or store requests. Please contact or visit the office, and do not email citizenship numbers, member IDs, or financial details.</span>
           </div>
         </div>
       </div>
@@ -732,11 +666,11 @@
       <div class="grid lg:grid-cols-12 gap-10">
         <div class="lg:col-span-5 space-y-6">
           <span class="inline-block text-xs font-bold uppercase tracking-wider text-gold-500 bg-coop-900 px-3 py-1 rounded-full border border-coop-800" data-i18n="contact_kicker">Visit or Reach Us</span>
-          <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="contact_title">
+          <h2 id="contact-title" tabindex="-1" class="text-2xl sm:text-4xl font-extrabold tracking-tight" data-i18n="contact_title">
             We're Right Here in Tamakoshi-3, Dolakha
           </h2>
           <p class="text-coop-200 text-sm sm:text-base leading-relaxed" data-i18n="contact_sub">
-            Have a question about opening a child saving account, agricultural loan documents, or remittance pickup? Send a message or visit our Jafe office.
+            For general questions, email or visit the office. Confirm opening hours before visiting. Online forms are not available.
           </p>
 
           <div class="space-y-4 pt-2">
@@ -747,6 +681,7 @@
               <div>
                 <div class="font-semibold text-sm" data-i18n="c_addr_lbl">Head Office</div>
                 <div class="text-coop-200 text-sm" data-i18n="c_addr_val">Tamakoshi Rural Municipality, Ward No. 3 (Jafe), Dolakha, Bagmati Province, Nepal</div>
+                <a href="https://www.google.com/maps/search/?api=1&amp;query=Tamakoshi+Rural+Municipality+Ward+3+Jafe+Dolakha+Nepal" target="_blank" rel="noopener noreferrer" class="mt-1 inline-flex text-sm font-medium text-gold-300 underline underline-offset-2 hover:text-white" data-i18n="c_map_link">Search this location on Google Maps</a>
               </div>
             </div>
             <div class="flex items-start gap-3.5">
@@ -764,7 +699,7 @@
               </div>
               <div>
                 <div class="font-semibold text-sm" data-i18n="c_hours_lbl">Service Hours</div>
-                <div class="text-coop-200 text-sm" data-i18n="c_hours_val">Sunday – Friday: 10:00 AM – 5:00 PM (Saturday &amp; Public Holidays Closed)</div>
+                <div class="text-coop-200 text-sm" data-i18n="c_hours_val">Please contact the office to confirm current opening hours.</div>
               </div>
             </div>
           </div>
@@ -786,12 +721,12 @@
 
       <!-- Footer Bottom -->
       <div class="mt-14 pt-8 border-t border-coop-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-coop-300">
-        <div>© <span id="copyright-year">2026</span> <span data-i18n="footer_copy">Vision Saving &amp; Credit Co-operative Ltd. (Est. 2053 BS) — Tamakoshi-3, Jafe, Dolakha.</span></div>
+        <div>© <span id="copyright-year">2026</span> <span data-i18n="footer_copy">Vision Saving &amp; Credit Co-operative Ltd. — Tamakoshi-3, Jafe, Dolakha.</span></div>
         <div class="flex flex-wrap items-center gap-4">
           <a href="#about" class="hover:text-white transition" data-i18n="nav_about">About Us</a>
           <a href="#services" class="hover:text-white transition" data-i18n="nav_services">Services</a>
           <a href="#calculators" class="hover:text-white transition" data-i18n="nav_calc">Calculators</a>
-          <a href="#notices" class="hover:text-white transition" data-i18n="nav_notices">Notices &amp; Forms</a>
+          <a href="#notices" class="hover:text-white transition" data-i18n="nav_notices">Official information</a>
         </div>
       </div>
     </div>
@@ -805,7 +740,7 @@
           <h3 id="kym-modal-title" class="text-lg font-bold" data-i18n="kym_title">KYM &amp; Membership Information</h3>
           <p class="text-xs text-coop-200" data-i18n="kym_sub">Tamakoshi-3, Jafe, Dolakha • Online requests are not available</p>
         </div>
-        <button id="btn-close-kym" type="button" class="p-1.5 rounded-lg hover:bg-coop-800 transition cursor-pointer" aria-label="Close modal">
+        <button id="btn-close-kym" type="button" class="p-1.5 rounded-lg hover:bg-coop-800 transition cursor-pointer" aria-label="Close modal" data-i18n-aria-label="close_modal">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
@@ -826,114 +761,86 @@
     </div>
   </div>
 
-  <!-- Notice / Printable Form Reader Modal -->
-  <div id="reader-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="reader-title">
-    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
-      <div class="bg-coop-900 text-white px-6 py-4 flex items-center justify-between no-print">
-        <div>
-          <span id="reader-badge" class="text-[11px] uppercase tracking-wider font-bold text-gold-500">Notice</span>
-          <h3 id="reader-title" class="text-lg font-bold mt-0.5">Document Title</h3>
-        </div>
-        <button id="btn-close-reader" type="button" class="p-1.5 rounded-lg hover:bg-coop-800 transition cursor-pointer" aria-label="Close reader">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <div id="reader-body" class="p-6 overflow-y-auto text-sm text-gray-700 space-y-4"></div>
-      <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-2 no-print">
-        <button id="btn-print-reader" type="button" class="hidden inline-flex items-center gap-1.5 bg-coop-700 hover:bg-coop-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl cursor-pointer">
-          <i data-lucide="printer" class="w-4 h-4"></i>
-          Print / Save PDF
-        </button>
-        <button id="btn-close-reader-bottom" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gray-200 hover:bg-gray-300 text-gray-800 cursor-pointer">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Toast Notification -->
-  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-coop-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-coop-700 flex items-center gap-3 max-w-sm no-print">
-    <i data-lucide="check-circle" class="w-5 h-5 text-gold-500 shrink-0"></i>
-    <span id="toast-msg" class="text-sm font-medium">Action completed</span>
-  </div>
-
   <script>
     // ---------- Bilingual Dictionary (EN / नेपाली) ----------
     const i18n = {
       en: {
         top_location: 'Tamakoshi-3, Jafe, Dolakha, Bagmati Province',
-        top_hours: 'Sun–Fri: 10:00 AM – 5:00 PM',
+        top_hours: 'Please confirm opening hours with the office',
+        skip_main: 'Skip to main content',
+        info_label: 'Information',
+        info_notice: 'For current rates, services, notices, and office hours, contact the cooperative.',
+        info_contact: 'Contact office',
+        menu_open: 'Open menu',
+        menu_close: 'Close menu',
+        close_modal: 'Close membership information',
         top_kym: 'KYM Information',
         brand_name: 'Vision SACCOS',
-        brand_sub: 'Est. 2053 BS • Tamakoshi-3, Jafe',
+        brand_sub: 'Tamakoshi-3, Jafe',
         nav_home: 'Home',
         nav_about: 'About Us',
         nav_services: 'Services',
         nav_calc: 'Calculators',
         nav_org: 'Organization',
-        nav_notices: 'Notices & Forms',
+        nav_notices: 'Official information',
         nav_contact: 'Contact',
         nav_join: 'Membership Information',
-        ticker_label: 'Notice',
-        ticker_text: 'Annual KYM Update & Share Dividend Notice for FY 2082/83 — Update your member details at the Jafe office.',
-        ticker_all: 'All Notices',
-        hero_badge: 'Est. Bhadra 2053 BS • NCRA Approved • NEFSCUN #1067 • Tamakoshi-3, Jafe',
-        hero_title: 'Vision Saving & Credit Co-operative — Serving Tamakoshi-3 Since 2053 BS',
-        hero_desc: "Empowering farmers, entrepreneurs, women's groups, and households across Tamakoshi Rural Municipality Ward No. 3 with transparent savings, fair-rate loans, and hassle-free remittance.",
+        hero_badge: 'Tamakoshi-3, Jafe, Dolakha',
+        hero_title: 'Vision Saving & Credit Co-operative',
+        hero_desc: 'Located in Tamakoshi-3, Jafe, Dolakha. Contact the cooperative for current services, membership information, and official updates.',
         hero_cta_primary: 'Membership & KYM Information',
         hero_cta_secondary: 'Try EMI Calculator',
-        quick_title: 'Quick Member Actions',
-        quick_sub: 'Everything you need in one tap',
-        quick_tag: 'Easy UI',
+        quick_title: 'Member information and tools',
+        quick_sub: 'Common information and tools',
+        quick_tag: 'Quick links',
         qa_kym: 'KYM Information',
         qa_kym_sub: 'Visit the Jafe office',
-        qa_rates: 'Saving Rates',
-        qa_rates_sub: 'Up to 10.5% p.a.',
+        qa_rates: 'Current rates',
+        qa_rates_sub: 'Ask the office to confirm',
         qa_emi: 'Loan EMI Tool',
         qa_emi_sub: 'Instant estimate',
-        qa_forms: 'Print Forms',
-        qa_forms_sub: 'Membership & Loan',
-        stats_heading: 'Verified Institutional Milestones & Affiliations',
-        stats_period: 'Vision SACCOS • Tamakoshi-3, Jafe, Dolakha',
-        stat_members: 'Established (Bhadra)',
-        stat_share: 'Total Capital (24th AGM)',
-        stat_savings: 'NEFSCUN Member No.',
-        stat_loans: 'Approved & Supervised',
+        qa_forms: 'Official forms',
+        qa_forms_sub: 'Request current forms from the office',
+        official_info_note: 'Product details, rates, eligibility, fees, and regulatory information can change. Please confirm current terms directly with the cooperative before making a financial decision.',
         about_kicker: 'About Our Cooperative',
-        about_title: 'Rooted in Jafe, Serving Tamakoshi-3 with Cooperative Values',
-        about_p1: 'Established to bring reliable, member-owned financial services closer to home in Tamakoshi Rural Municipality Ward No. 3 (Jafe), Dolakha, our cooperative helps local families save safely, invest in modern agriculture and livestock, and grow small enterprises without leaving the community.',
-        about_p2: 'Guided by Bagmati Province cooperative standards and transparent democratic governance, every member is an equal owner with a voice at our Annual General Meeting.',
+        about_title: 'About the Cooperative',
+        about_p1: 'Vision Saving & Credit Co-operative Ltd. is located in Tamakoshi-3, Jafe, Dolakha. Contact the cooperative directly for current membership information and available services.',
+        about_p2: 'Rates, eligibility, fees, service availability, and governance information should be confirmed with the cooperative before relying on them.',
         vision_title: 'Our Vision',
-        vision_desc: 'To be the most trusted, financially resilient, and member-friendly cooperative strengthening rural prosperity across Dolakha.',
+        vision_desc: 'For the cooperative’s approved history and profile, please contact the office.',
         mission_title: 'Our Mission',
-        mission_desc: 'Deliver accessible savings, affordable production loans, digital financial literacy, and dignified community service to every household.',
-        img1_tag: 'Local Livelihoods',
-        img1_cap: 'Supporting Agriculture & Livestock in Jafe',
+        mission_desc: 'Ask the office which member services are currently available and what terms apply.',
+        img1_tag: 'Community',
+        img1_cap: 'Local landscape',
         principles_tag: '7 Cooperative Principles',
         principles_desc: 'Voluntary membership, democratic member control, economic participation, autonomy, education, cooperation among cooperatives, and concern for community.',
-        img2_tag: 'Member Desk',
-        img2_cap: 'Fast Passbook, QR & Remittance Service',
-        member_desk_tag: 'Easy Counter Support',
-        member_desk_desc: 'Need help with KYM, passbooks, or mobile SMS alerts? Our Tamakoshi-3 desk assists walk-in members Sunday through Friday.',
+        img2_tag: 'Member information',
+        img2_cap: 'Service counter',
+        member_desk_tag: 'Member information',
+        member_desk_desc: 'For member services, document requirements, and current office hours, contact the cooperative before visiting.',
         services_kicker: 'Products & Services',
-        services_title: 'Clear Savings, Fair Loans & Modern Member Services',
-        services_sub: 'Browse Savings, Loans, and Remittance & Digital services. Rates are illustrative; confirm current terms with the cooperative before making a decision.',
+        services_title: 'Ask about current products and services',
+        services_sub: 'Ask the cooperative which products and services are currently available, and confirm their terms before making a decision.',
         tab_savings: 'Savings',
         tab_loans: 'Loans',
-        tab_digital: 'Remittance & Digital',
+        tab_digital: 'Other services',
+        service_savings_title: 'Savings',
+        service_savings_desc: 'Ask about current account options, rates, minimum balances, and fees.',
+        service_loans_title: 'Loans',
+        service_loans_desc: 'Ask about available loan types, eligibility, interest, fees, and repayment terms.',
+        service_other_title: 'Other member services',
+        service_other_desc: 'Contact the office to confirm whether remittance, mobile, or other services are currently available.',
         calc_kicker: 'Easy Planning Tools',
         calc_title: 'Loan EMI & Savings Maturity Calculator',
-        calc_sub: 'Estimates are illustrative only and are not an offer or guarantee. Confirm current terms with the cooperative.',
+        calc_sub: 'These examples are not an offer or guarantee. They exclude fees and other charges; use current terms provided by the cooperative.',
         calc_tab_emi: 'Loan EMI Calculator',
-        calc_tab_savings: 'Savings & FD Calculator',
-        emi_preset_label: 'Quick Scheme Presets',
-        preset_agri: 'Agriculture (11.5%)',
-        preset_biz: 'Micro-Enterprise (13.5%)',
-        preset_home: 'Home / Land (12.5%)',
-        preset_foreign: 'Foreign Employment (14.0%)',
+        calc_tab_savings: 'Savings Calculator',
+        emi_preset_label: 'Example only — use a rate provided by the cooperative',
         emi_amount_label: 'Loan Amount (NPR)',
         emi_rate_label: 'Annual Interest Rate (%)',
         emi_tenure_label: 'Loan Tenure (Months)',
         emi_toggle_sched: 'View Yearly Schedule',
-        emi_apply_btn: 'Inquire for This Loan',
+        emi_apply_btn: 'Contact office about current terms',
         sched_yr: 'Year',
         sched_prin: 'Principal Paid',
         sched_int: 'Interest Paid',
@@ -943,43 +850,57 @@
         emi_total_pay: 'Total Payable',
         sav_mode_label: 'Deposit Type',
         sav_mode_monthly: 'Monthly Regular Saving',
-        sav_mode_fd: 'Lump Sum Fixed Deposit',
-        sav_rate_label: 'Expected Annual Return (%)',
+        sav_mode_fd: 'One-time deposit',
+        sav_rate_label: 'Example annual return (%)',
         sav_years_label: 'Saving Duration (Years)',
         sav_maturity_label: 'Estimated Maturity Value',
         sav_deposited: 'Total Deposited',
         sav_earned: 'Interest Earned',
         org_kicker: 'Organization & Governance',
-        org_title: 'Democratic Leadership & Dedicated Team',
-        org_sub: 'For current committee and staff details, please contact the cooperative office.',
+        org_title: 'Organization and governance',
+        org_sub: 'For current committee, staff, and governance information, please contact the cooperative office.',
+        org_current_info: 'Current board, staff, and governance documents are not published here. Contact the office for approved, up-to-date information.',
         org_board: 'Board of Directors',
         org_super: 'Account Committee',
         org_mgmt: 'Management',
         chair_voice: "Chairperson's Voice",
-        chair_msg: '"Our cooperative exists to turn small, disciplined savings from every household in Tamakoshi-3 into lasting community security and local opportunity. Member trust is our greatest capital."',
-        chair_sig: '— Bidur Pokhrel, Chairperson (24th AGM Elected Board)',
+        chair_msg: 'Current leadership messages and statements should be published only after approval by the cooperative.',
+        chair_sig: 'Contact the office for current leadership information.',
         mgr_voice: 'Message from Manager',
-        mgr_msg: '"We are simplifying every counter process—from fast KYM updates and transparent EMI schedules to timely remittance payouts—so banking in Jafe feels effortless for every generation."',
-        mgr_sig: '— Vision SACCOS Management',
-        notices_kicker: 'Transparency & Downloads',
-        notices_title: 'Latest Notices, AGM Reports & Forms',
+        mgr_msg: 'Official notices, reports, and forms should be obtained directly from the cooperative.',
+        mgr_sig: 'Contact the office for current documents.',
+        notices_kicker: 'Official information',
+        notices_title: 'Notices and official documents',
         nf_all: 'All',
         nf_notice: 'Notices',
         nf_agm: 'AGM & Reports',
         nf_form: 'Printable Forms',
+        notices_empty: 'No official notices or documents are published here yet. Contact the office for current, approved copies.',
+        faq_kicker: 'Member information',
+        faq_title: 'Frequently asked questions',
+        faq_sub: 'Please confirm current requirements and terms with the cooperative.',
+        faq_q1: 'How can I ask about membership?',
+        faq_a1: 'Contact the office for current eligibility, requirements, and application steps. Online membership requests are not available here.',
+        faq_q2: 'Where can I confirm current rates and fees?',
+        faq_a2: 'Ask the cooperative for its current, approved schedule. The calculators on this site are examples and are not an offer or guarantee.',
+        faq_q3: 'Which documents do I need for a service?',
+        faq_a3: 'Document requirements depend on the service. Contact the office for the current official list; do not email identity or financial documents.',
+        faq_q4: 'Can I submit membership or KYM details online?',
+        faq_a4: 'No. This website does not submit or store requests. Please contact or visit the office, and do not email citizenship numbers, member IDs, or financial details.',
         contact_kicker: 'Visit or Reach Us',
         contact_title: "We're Right Here in Tamakoshi-3, Dolakha",
-        contact_sub: 'For general inquiries, email the office or visit us in Jafe. Online forms are not currently available.',
+        contact_sub: 'For general questions, email or visit the office. Confirm opening hours before visiting. Online forms are not available.',
         c_addr_lbl: 'Head Office',
         c_addr_val: 'Tamakoshi Rural Municipality, Ward No. 3 (Jafe), Dolakha, Bagmati Province, Nepal',
         c_phone_lbl: 'Email',
         c_hours_lbl: 'Service Hours',
-        c_hours_val: 'Sunday – Friday: 10:00 AM – 5:00 PM (Saturday & Public Holidays Closed)',
+        c_hours_val: 'Please contact the office to confirm current opening hours.',
+        c_map_link: 'Search this location on Google Maps',
         form_title: 'Contact the cooperative',
         form_offline_notice: 'Online inquiries are not enabled yet. This website does not send or store messages.',
         form_offline_privacy: 'Do not email citizenship numbers, member IDs, account details, or other sensitive information.',
         cf_submit: 'Email the office',
-        footer_copy: 'Vision Saving & Credit Co-operative Ltd. (Est. 2053 BS) — Tamakoshi-3, Jafe, Dolakha.',
+        footer_copy: 'Vision Saving & Credit Co-operative Ltd. — Tamakoshi-3, Jafe, Dolakha.',
         kym_title: 'Membership & Service Information',
         kym_sub: 'Tamakoshi-3, Jafe, Dolakha • Online requests are not available',
         kym_offline_notice: 'Online membership, KYM, and service inquiries are not enabled yet. This website does not send or store requests.',
@@ -987,80 +908,81 @@
       },
       ne: {
         top_location: 'तामाकोशी-३, जफे, दोलखा, बागमती प्रदेश',
-        top_hours: 'आइत–शुक्र: बिहान १०:०० – बेलुका ५:०० बजे',
+        top_hours: 'हालको कार्यालय समय कार्यालयमा पुष्टि गर्नुहोस्',
+        skip_main: 'मुख्य सामग्रीमा जानुहोस्',
+        info_label: 'जानकारी',
+        info_notice: 'हालको ब्याजदर, सेवा, सूचना र कार्यालय समयका लागि सहकारीमा सम्पर्क गर्नुहोस्।',
+        info_contact: 'कार्यालयमा सम्पर्क',
+        menu_open: 'मेनु खोल्नुहोस्',
+        menu_close: 'मेनु बन्द गर्नुहोस्',
+        close_modal: 'सदस्यता जानकारी बन्द गर्नुहोस्',
         top_kym: 'KYM जानकारी',
         brand_name: 'भिजन साकोस',
-        brand_sub: 'स्थापना २०५३ • तामाकोशी-३, जफे',
+        brand_sub: 'तामाकोशी-३, जफे',
         nav_home: 'मुख्यपृष्ठ',
         nav_about: 'हाम्रो बारेमा',
         nav_services: 'सेवाहरू',
         nav_calc: 'क्याल्कुलेटर',
         nav_org: 'सङ्गठन',
-        nav_notices: 'सूचना र फाराम',
+        nav_notices: 'आधिकारिक जानकारी',
         nav_contact: 'सम्पर्क',
         nav_join: 'सदस्यता जानकारी',
-        ticker_label: 'सूचना',
-        ticker_text: 'आ.व. २०८२/८३ को वार्षिक KYM अद्यावधिक तथा शेयर लाभांश सम्बन्धी सूचना — जफे कार्यालयमा विवरण अद्यावधिक गर्नुहोस्।',
-        ticker_all: 'सबै सूचना',
-        hero_badge: 'स्थापना भदौ २०५३ • NCRA स्वीकृत • नेफ्स्कून #१०६७ • जफे, दोलखा',
-        hero_title: 'भिजन बचत तथा ऋण सहकारी — २०५३ देखि तामाकोशी-३ को विश्वसनीय साथ',
-        hero_desc: 'तामाकोशी गाउँपालिका वडा नं. ३ (जफे) का कृषक, उद्यमी, महिला समूह तथा स्थानीय परिवारलाई सुरक्षित बचत, सहुलियत ऋण र सहज रेमिट्यान्स सेवाद्वारा आत्मनिर्भर बनाउँदै।',
+        hero_badge: 'तामाकोशी-३, जफे, दोलखा',
+        hero_title: 'भिजन बचत तथा ऋण सहकारी संस्था',
+        hero_desc: 'तामाकोशी-३, जफे, दोलखामा अवस्थित। हालका सेवा, सदस्यता जानकारी र आधिकारिक सूचनाका लागि सहकारीमा सम्पर्क गर्नुहोस्।',
         hero_cta_primary: 'सदस्यता तथा KYM जानकारी',
         hero_cta_secondary: 'किस्ता (EMI) गणना गर्नुहोस्',
-        quick_title: 'छिटो सदस्य सेवा',
-        quick_sub: 'एकै क्लिकमा आवश्यक सेवा',
-        quick_tag: 'सरल UI',
+        quick_title: 'सदस्य जानकारी तथा उपकरण',
+        quick_sub: 'सामान्य जानकारी र उपकरण',
+        quick_tag: 'छिटो लिङ्कहरू',
         qa_kym: 'KYM जानकारी',
         qa_kym_sub: 'जफे कार्यालयमा सम्पर्क गर्नुहोस्',
-        qa_rates: 'बचत ब्याजदर',
-        qa_rates_sub: 'वार्षिक १०.५% सम्म',
+        qa_rates: 'हालको ब्याजदर',
+        qa_rates_sub: 'कार्यालयमा पुष्टि गर्नुहोस्',
         qa_emi: 'ऋण EMI गणना',
         qa_emi_sub: 'तुरुन्तै किस्ता हेर्नुहोस्',
-        qa_forms: 'फाराम प्रिन्ट',
-        qa_forms_sub: 'सदस्यता र ऋण फाराम',
-        stats_heading: 'प्रमाणित संस्थागत विवरण तथा आबद्धता',
-        stats_period: 'भिजन साकोस • तामाकोशी-३, जफे, दोलखा',
-        stat_members: 'स्थापना (भदौ)',
-        stat_share: 'कुल पुँजी (२४औं सभा)',
-        stat_savings: 'नेफ्स्कून सदस्य नं.',
-        stat_loans: 'NCRA र कर्ब्स आबद्ध',
+        qa_forms: 'आधिकारिक फाराम',
+        qa_forms_sub: 'कार्यालयबाट हालको फाराम लिनुहोस्',
+        official_info_note: 'उत्पादन, ब्याजदर, योग्यता, शुल्क र नियामक विवरण परिवर्तन हुन सक्छन्। वित्तीय निर्णय गर्नुअघि हालका शर्त सहकारीमा पुष्टि गर्नुहोस्।',
         about_kicker: 'संस्थाको परिचय',
-        about_title: 'जफेमा आधारित, तामाकोशी-३ को समृद्धिका लागि सहकारी मूल्य',
-        about_p1: 'तामाकोशी गाउँपालिका वडा नं. ३ (जफे), दोलखाका बासिन्दालाई गाउँमै सुरक्षित र भरपर्दो वित्तीय सेवा पुर्‍याउने उद्देश्यले स्थापित यस सहकारीले कृषि, पशुपालन र साना उद्यम प्रवर्द्धनमा निरन्तर साथ दिँदै आएको छ।',
-        about_p2: 'बागमती प्रदेश सहकारी मापदण्ड र पारदर्शी लोकतान्त्रिक सुशासनमा आधारित यस संस्थामा हरेक सदस्य समान मालिक हुन्।',
+        about_title: 'सहकारीको बारेमा',
+        about_p1: 'भिजन बचत तथा ऋण सहकारी संस्था तामाकोशी-३, जफे, दोलखामा अवस्थित छ। हालको सदस्यता जानकारी र उपलब्ध सेवाका लागि सहकारीमा सिधै सम्पर्क गर्नुहोस्।',
+        about_p2: 'ब्याजदर, योग्यता, शुल्क, सेवा उपलब्धता र सुशासनसम्बन्धी विवरणमा भर पर्नुअघि सहकारीमा पुष्टि गर्नुहोस्।',
         vision_title: 'हाम्रो परिकल्पना',
-        vision_desc: 'दोलखा जिल्लाकै सबैभन्दा विश्वसनीय, वित्तीय रूपमा सबल र सदस्यमैत्री सहकारी संस्था बन्ने।',
+        vision_desc: 'सहकारीको स्वीकृत इतिहास र परिचयका लागि कार्यालयमा सम्पर्क गर्नुहोस्।',
         mission_title: 'हाम्रो ध्येय',
-        mission_desc: 'प्रत्येक घरधुरीमा सरल बचत, सहुलियत उत्पादनशील ऋण, वित्तीय साक्षरता र मर्यादित सेवा पुर्‍याउने।',
-        img1_tag: 'स्थानीय जीविकोपार्जन',
-        img1_cap: 'जफेमा कृषि र पशुपालन प्रवर्द्धन',
+        mission_desc: 'हाल कुन सदस्य सेवा उपलब्ध छ र के शर्त लागू हुन्छ भनी कार्यालयमा सोध्नुहोस्।',
+        img1_tag: 'समुदाय',
+        img1_cap: 'स्थानीय भू-दृश्य',
         principles_tag: 'सहकारीका ७ सिद्धान्त',
         principles_desc: 'स्वैच्छिक सदस्यता, लोकतान्त्रिक नियन्त्रण, आर्थिक सहभागिता, स्वायत्तता, शिक्षा, सहकारीबीच सहयोग र समुदायप्रति चासो।',
-        img2_tag: 'सदस्य सेवा डेस्क',
-        img2_cap: 'छिटो पासबुक, QR र रेमिट्यान्स सेवा',
-        member_desk_tag: 'सहज काउन्टर सहयोग',
-        member_desk_desc: 'KYM, पासबुक वा मोबाइल SMS अलर्टको लागि आइतबारदेखि शुक्रबारसम्म हाम्रो जफे कार्यालयमा सम्पर्क गर्नुहोस्।',
+        img2_tag: 'सदस्य जानकारी',
+        img2_cap: 'सेवा काउन्टर',
+        member_desk_tag: 'सदस्य जानकारी',
+        member_desk_desc: 'सदस्य सेवा, आवश्यक कागजात र हालको कार्यालय समयका लागि आउनुअघि सहकारीमा सम्पर्क गर्नुहोस्।',
         services_kicker: 'वित्तीय सेवा तथा योजनाहरू',
-        services_title: 'स्पष्ट बचत, सुलभ ऋण र आधुनिक सदस्य सेवाहरू',
-        services_sub: 'बचत, ऋण वा रेमिट्यान्स सेवा हेर्नुहोस्। ब्याजदरहरू उदाहरणका लागि हुन्; निर्णयअघि हालको शर्त सहकारीमा पुष्टि गर्नुहोस्।',
+        services_title: 'हालका उत्पादन तथा सेवाबारे सोध्नुहोस्',
+        services_sub: 'हाल कुन उत्पादन तथा सेवा उपलब्ध छन् भनी सोध्नुहोस् र निर्णय गर्नुअघि तिनका शर्त पुष्टि गर्नुहोस्।',
         tab_savings: 'बचत योजना',
         tab_loans: 'ऋण सेवा',
-        tab_digital: 'रेमिट्यान्स र डिजिटल',
+        tab_digital: 'अन्य सेवाहरू',
+        service_savings_title: 'बचत',
+        service_savings_desc: 'हालका खाता विकल्प, ब्याजदर, न्यूनतम मौज्दात र शुल्कबारे सोध्नुहोस्।',
+        service_loans_title: 'ऋण',
+        service_loans_desc: 'उपलब्ध ऋण प्रकार, योग्यता, ब्याज, शुल्क र भुक्तानी शर्तबारे सोध्नुहोस्।',
+        service_other_title: 'अन्य सदस्य सेवाहरू',
+        service_other_desc: 'रेमिट्यान्स, मोबाइल वा अन्य सेवा हाल उपलब्ध छन् कि छैनन् भनी कार्यालयमा पुष्टि गर्नुहोस्।',
         calc_kicker: 'सहज वित्तीय योजना उपकरण',
         calc_title: 'ऋण किस्ता (EMI) र बचत प्रतिफल क्याल्कुलेटर',
-        calc_sub: 'यी गणनाहरू उदाहरणका लागि मात्र हुन्, प्रस्ताव वा प्रत्याभूति होइनन्। हालको शर्त सहकारीमा पुष्टि गर्नुहोस्।',
+        calc_sub: 'यी उदाहरण प्रस्ताव वा प्रत्याभूति होइनन् र शुल्क समावेश गर्दैनन्। सहकारीले दिएको हालको शर्त प्रयोग गर्नुहोस्।',
         calc_tab_emi: 'ऋण EMI क्याल्कुलेटर',
-        calc_tab_savings: 'बचत र मुद्दती क्याल्कुलेटर',
-        emi_preset_label: 'द्रुत ऋण योजना छान्नुहोस्',
-        preset_agri: 'कृषि ऋण (११.५%)',
-        preset_biz: 'उद्यमशील ऋण (१३.५%)',
-        preset_home: 'घर/जग्गा ऋण (१२.५%)',
-        preset_foreign: 'वैदेशिक रोजगार (१४.०%)',
+        calc_tab_savings: 'बचत क्याल्कुलेटर',
+        emi_preset_label: 'उदाहरण मात्र — सहकारीले दिएको ब्याजदर प्रयोग गर्नुहोस्',
         emi_amount_label: 'ऋण रकम (रू.)',
         emi_rate_label: 'वार्षिक ब्याजदर (%)',
         emi_tenure_label: 'ऋण अवधि (महिना)',
         emi_toggle_sched: 'वार्षिक तालिका हेर्नुहोस्',
-        emi_apply_btn: 'यस ऋणको लागि सोधपुछ',
+        emi_apply_btn: 'हालका शर्तका लागि कार्यालयमा सम्पर्क',
         sched_yr: 'वर्ष',
         sched_prin: 'साँवा भुक्तानी',
         sched_int: 'ब्याज भुक्तानी',
@@ -1070,43 +992,57 @@
         emi_total_pay: 'कुल भुक्तानी रकम',
         sav_mode_label: 'बचत प्रकार',
         sav_mode_monthly: 'नियमित मासिक बचत',
-        sav_mode_fd: 'एकमुष्ट मुद्दती निक्षेप (FD)',
-        sav_rate_label: 'अनुमानित वार्षिक ब्याजदर (%)',
+        sav_mode_fd: 'एकमुष्ट जम्मा',
+        sav_rate_label: 'उदाहरण वार्षिक प्रतिफल (%)',
         sav_years_label: 'बचत अवधि (वर्ष)',
         sav_maturity_label: 'अनुमानित कुल प्रतिफल',
         sav_deposited: 'कुल जम्मा रकम',
         sav_earned: 'आर्जित ब्याज',
         org_kicker: 'सङ्गठन तथा सुशासन',
-        org_title: 'लोकतान्त्रिक नेतृत्व र समर्पित व्यवस्थापन समूह',
-        org_sub: 'हालको समिति तथा कर्मचारी विवरणका लागि सहकारी कार्यालयमा सम्पर्क गर्नुहोस्।',
+        org_title: 'सङ्गठन तथा सुशासन',
+        org_sub: 'हालको समिति, कर्मचारी तथा सुशासनसम्बन्धी जानकारीका लागि सहकारी कार्यालयमा सम्पर्क गर्नुहोस्।',
+        org_current_info: 'हालको सञ्चालक समिति, कर्मचारी र सुशासन कागजात यहाँ प्रकाशित छैनन्। स्वीकृत र अद्यावधिक जानकारीका लागि कार्यालयमा सम्पर्क गर्नुहोस्।',
         org_board: 'सञ्चालक समिति',
         org_super: 'लेखा सुपरिवेक्षण समिति',
         org_mgmt: 'व्यवस्थापन समूह',
         chair_voice: 'अध्यक्षको सन्देश',
-        chair_msg: '"तामाकोशी-३ का हरेक घरधुरीको सानो र नियमित बचतलाई सुरक्षित भविष्य र स्थानीय अवसरमा रूपान्तरण गर्नु नै हाम्रो मुख्य लक्ष्य हो। सदस्यको विश्वास नै हाम्रो सबैभन्दा ठूलो पुँजी हो।"',
-        chair_sig: '— विदुर पोखरेल, अध्यक्ष (२४औं साधारण सभाबाट निर्वाचित)',
+        chair_msg: 'सहकारीको स्वीकृतिपछि मात्र हालको नेतृत्वको सन्देश र भनाइ प्रकाशित गर्नुपर्छ।',
+        chair_sig: 'हालको नेतृत्व विवरणका लागि कार्यालयमा सम्पर्क गर्नुहोस्।',
         mgr_voice: 'व्यवस्थापकको सन्देश',
-        mgr_msg: '"KYM अद्यावधिकदेखि पारदर्शी EMI तालिका र छिटो रेमिट्यान्स भुक्तानीसम्म प्रत्येक सेवालाई सरल र प्रविधिमैत्री बनाउँदैछौं।"',
-        mgr_sig: '— भिजन साकोस व्यवस्थापन',
-        notices_kicker: 'पारदर्शिता र डाउनलोड',
-        notices_title: 'ताजा सूचना, साधारण सभा प्रतिवेदन र फारामहरू',
+        mgr_msg: 'आधिकारिक सूचना, प्रतिवेदन र फाराम सहकारीबाटै प्राप्त गर्नुहोस्।',
+        mgr_sig: 'हालका कागजातका लागि कार्यालयमा सम्पर्क गर्नुहोस्।',
+        notices_kicker: 'आधिकारिक जानकारी',
+        notices_title: 'सूचना तथा आधिकारिक कागजात',
         nf_all: 'सबै',
         nf_notice: 'सूचनाहरू',
         nf_agm: 'साधारण सभा र प्रतिवेदन',
         nf_form: 'प्रिन्ट फाराम',
+        notices_empty: 'हाल यहाँ कुनै आधिकारिक सूचना वा कागजात प्रकाशित छैन। स्वीकृत र हालको प्रतिका लागि कार्यालयमा सम्पर्क गर्नुहोस्।',
+        faq_kicker: 'सदस्य जानकारी',
+        faq_title: 'बारम्बार सोधिने प्रश्नहरू',
+        faq_sub: 'हालका आवश्यकता र शर्त सहकारीमा पुष्टि गर्नुहोस्।',
+        faq_q1: 'सदस्यताबारे कसरी सोध्न सक्छु?',
+        faq_a1: 'हालको योग्यता, आवश्यकता र आवेदन प्रक्रियाका लागि कार्यालयमा सम्पर्क गर्नुहोस्। यहाँबाट अनलाइन सदस्यता अनुरोध उपलब्ध छैन।',
+        faq_q2: 'हालको ब्याजदर र शुल्क कहाँ पुष्टि गर्न सक्छु?',
+        faq_a2: 'सहकारीबाट हालको स्वीकृत तालिका माग्नुहोस्। यस वेबसाइटका क्याल्कुलेटर उदाहरण हुन्, प्रस्ताव वा प्रत्याभूति होइनन्।',
+        faq_q3: 'कुनै सेवाका लागि कस्ता कागजात चाहिन्छ?',
+        faq_a3: 'कागजातको आवश्यकता सेवाअनुसार फरक हुन्छ। हालको आधिकारिक सूचीका लागि कार्यालयमा सम्पर्क गर्नुहोस्; पहिचान वा वित्तीय कागजात इमेल नगर्नुहोस्।',
+        faq_q4: 'सदस्यता वा KYM विवरण अनलाइन बुझाउन मिल्छ?',
+        faq_a4: 'मिल्दैन। यो वेबसाइटले अनुरोध पठाउँदैन वा भण्डारण गर्दैन। कार्यालयमा सम्पर्क गर्नुहोस् वा जानुहोस्; नागरिकता नम्बर, सदस्य आईडी वा वित्तीय विवरण इमेल नगर्नुहोस्।',
         contact_kicker: 'सम्पर्क तथा कार्यालय',
         contact_title: 'हामी तामाकोशी-३, दोलखामै छौं',
-        contact_sub: 'सामान्य सोधपुछका लागि इमेल गर्नुहोस् वा जफे कार्यालय आउनुहोस्। हाल वेबसाइटबाट अनलाइन फाराम उपलब्ध छैन।',
+        contact_sub: 'सामान्य सोधपुछका लागि इमेल गर्नुहोस् वा कार्यालयमा आउनुहोस्। आउनुअघि कार्यालय समय पुष्टि गर्नुहोस्। अनलाइन फाराम उपलब्ध छैन।',
         c_addr_lbl: 'मुख्य कार्यालय',
         c_addr_val: 'तामाकोशी गाउँपालिका, वडा नं. ३ (जफे), दोलखा, बागमती प्रदेश, नेपाल',
         c_phone_lbl: 'इमेल',
         c_hours_lbl: 'सेवा समय',
-        c_hours_val: 'आइतबार – शुक्रबार: बिहान १०:०० – बेलुका ५:०० बजे (शनिबार र सार्वजनिक बिदा बन्द)',
+        c_hours_val: 'हालको कार्यालय समय पुष्टि गर्न कार्यालयमा सम्पर्क गर्नुहोस्।',
+        c_map_link: 'Google Maps मा यो स्थान खोज्नुहोस्',
         form_title: 'सहकारीलाई सम्पर्क गर्नुहोस्',
         form_offline_notice: 'वेबसाइटबाट अनलाइन सोधपुछ सेवा हाल उपलब्ध छैन। यहाँ लेखिएको कुनै जानकारी पठाइँदैन वा भण्डारण गरिँदैन।',
         form_offline_privacy: 'नागरिकता नम्बर, सदस्य आईडी, खाता विवरण वा अन्य संवेदनशील जानकारी इमेल नगर्नुहोस्।',
         cf_submit: 'कार्यालयलाई इमेल गर्नुहोस्',
-        footer_copy: 'भिजन बचत तथा ऋण सहकारी संस्था लि. (स्थापना २०५३) — तामाकोशी-३, जफे, दोलखा।',
+        footer_copy: 'भिजन बचत तथा ऋण सहकारी संस्था लि. — तामाकोशी-३, जफे, दोलखा।',
         kym_title: 'सदस्यता तथा सेवा जानकारी',
         kym_sub: 'तामाकोशी-३, जफे, दोलखा • अनलाइन अनुरोध उपलब्ध छैन',
         kym_offline_notice: 'अनलाइन सदस्यता, KYM तथा सेवा सोधपुछ हाल उपलब्ध छैन। यो वेबसाइटले अनुरोध पठाउँदैन वा भण्डारण गर्दैन।',
@@ -1114,235 +1050,22 @@
       }
     };
 
-    // ---------- Structured Domain Data ----------
+    // ---------- Service Categories ----------
     const servicesData = {
-      savings: [
-        {
-          id: 'reg-saving',
-          icon: 'calendar-check',
-          rate: '8.5% p.a.',
-          en: { title: 'Regular Monthly Saving', sub: 'नियमित मासिक बचत', desc: 'Build disciplined family wealth with flexible monthly deposits starting from NPR 500.', points: ['Quarterly interest posting', 'Eligible for dividend & loan priority', 'Free passbook & SMS alerts'] },
-          ne: { title: 'नियमित मासिक बचत', sub: 'Regular Monthly Saving', desc: 'न्यूनतम रू. ५०० बाट सुरु गरी नियमित मासिक बचतद्वारा सुरक्षित भविष्य निर्माण गर्नुहोस्।', points: ['त्रैमासिक ब्याज जम्मा', 'लाभांश र ऋण प्राथमिकता', 'निःशुल्क पासबुक र SMS अलर्ट'] }
-        },
-        {
-          id: 'bal-bachat',
-          icon: 'graduation-cap',
-          rate: '9.25% p.a.',
-          en: { title: 'Bal Bachat (Child Saving)', sub: 'बाल बचत योजना', desc: 'Secure your child’s higher education and future milestones from an early age.', points: ['High compounding interest', 'Zero minimum balance penalty', 'Flexible guardian deposits'] },
-          ne: { title: 'बाल बचत योजना', sub: 'Bal Bachat', desc: 'तपाईंको सन्तानको उच्च शिक्षा र उज्ज्वल भविष्यको लागि सानैदेखि बचत सुरु गर्नुहोस्।', points: ['उच्च ब्याजदर', 'न्यूनतम मौज्दात शुल्क शून्य', 'अभिभावकद्वारा सहज जम्मा'] }
-        },
-        {
-          id: 'nari-bachat',
-          icon: 'heart-handshake',
-          rate: '9.0% p.a.',
-          en: { title: 'Nari Empowerment Saving', sub: 'नारी सशक्तीकरण बचत', desc: 'Designed for women members and mothers’ groups in Tamakoshi-3.', points: ['Priority for women-led enterprise loans', 'No account maintenance fee', 'Group collection convenience'] },
-          ne: { title: 'नारी सशक्तीकरण बचत', sub: 'Nari Saving', desc: 'तामाकोशी-३ का महिला सदस्य र आमा समूहहरूको आर्थिक सशक्तीकरणका लागि विशेष बचत।', points: ['महिला उद्यमशील ऋणमा प्राथमिकता', 'कुनै खाता सञ्चालन शुल्क नलाग्ने', 'समूहगत संकलन सुविधा'] }
-        },
-        {
-          id: 'jestha-bachat',
-          icon: 'shield',
-          rate: '9.5% p.a.',
-          en: { title: 'Senior Citizen Saving', sub: 'जेष्ठ नागरिक बचत', desc: 'Respectful high-yield savings for senior citizens aged 60 and above.', points: ['Higher interest rate', 'Priority counter service', 'Doorstep assistance in Jafe'] },
-          ne: { title: 'जेष्ठ नागरिक बचत', sub: 'Senior Citizen Saving', desc: '६० वर्ष माथिका जेष्ठ नागरिकहरूका लागि सम्मानजनक उच्च ब्याजदर सहितको बचत।', points: ['उच्च ब्याज सुविधा', 'काउन्टरमा प्राथमिकता सेवा', 'जफे क्षेत्रभित्र विशेष सहयोग'] }
-        },
-        {
-          id: 'fixed-deposit',
-          icon: 'lock',
-          rate: '10.5% p.a.',
-          en: { title: 'Fixed Deposit (Muddati)', sub: 'मुद्दती निक्षेप', desc: 'Lock in guaranteed returns for 1 to 5 years with quarterly or maturity payout.', points: ['Up to 10.5% annual return', 'Up to 90% loan against FD receipt', 'Auto-renewal option'] },
-          ne: { title: 'मुद्दती निक्षेप (FD)', sub: 'Fixed Deposit', desc: '१ देखि ५ वर्ष अवधिका लागि निश्चित र उच्च प्रतिफल दिने सुरक्षित निक्षेप योजना।', points: ['वार्षिक १०.५% सम्म ब्याज', 'मुद्दती रसिदमा ९०% सम्म ऋण', 'स्वतः नवीकरण सुविधा'] }
-        },
-        {
-          id: 'daily-saving',
-          icon: 'coins',
-          rate: '7.0% p.a.',
-          en: { title: 'Daily Market Saving', sub: 'दैनिक खुत्रुके बचत', desc: 'Tailored for local shopkeepers and market vendors with daily collection.', points: ['Flexible withdrawal anytime', 'Daily collector visit available', 'Instant balance SMS'] },
-          ne: { title: 'दैनिक खुत्रुके बचत', sub: 'Daily Market Saving', desc: 'स्थानीय व्यापारी र पसल व्यवसायीहरूका लागि दैनिक संकलन सुविधा सहितको बचत।', points: ['आवश्यक परेको बेला झिक्न मिल्ने', 'दैनिक बजार प्रतिनिधि सेवा', 'तुरुन्तै SMS जानकारी'] }
-        }
-      ],
-      loans: [
-        {
-          id: 'agri-loan',
-          icon: 'sprout',
-          rate: '11.5% p.a.',
-          en: { title: 'Agriculture & Livestock Loan', sub: 'कृषि तथा पशुपालन ऋण', desc: 'Affordable working capital for vegetable farming, cardamom, kiwi, dairy, and goat farming in Dolakha.', points: ['Seasonal repayment flexibility', 'Fast local approval', 'Up to NPR 15,00,000'] },
-          ne: { title: 'कृषि तथा पशुपालन ऋण', sub: 'Agriculture Loan', desc: 'दोलखामा तरकारी खेती, अलैंची, किबी, गाईभैंसी र बाख्रापालनका लागि सुलभ ऋण।', points: ['मौसमी आम्दानी अनुसार भुक्तानी', 'छिटो स्थानीय स्वीकृति', 'रू. १५ लाखसम्म लगानी'] }
-        },
-        {
-          id: 'biz-loan',
-          icon: 'store',
-          rate: '13.5% p.a.',
-          en: { title: 'Micro-Enterprise & Trade Loan', sub: 'उद्यमशील तथा व्यापार ऋण', desc: 'Grow local retail shops, tailoring, homestays, and rural services across Tamakoshi.', points: ['Transparent reducing balance', 'No hidden charges', 'Flexible 1–5 year tenure'] },
-          ne: { title: 'उद्यमशील तथा व्यापार ऋण', sub: 'Enterprise Loan', desc: 'स्थानीय पसल, सिलाइ, होमस्टे तथा साना व्यवसाय विस्तारका लागि सरल ऋण।', points: ['घट्दो दरमा पारदर्शी ब्याज', 'कुनै लुकेको शुल्क नलाग्ने', '१–५ वर्षसम्मको अवधि'] }
-        },
-        {
-          id: 'home-loan',
-          icon: 'home',
-          rate: '12.5% p.a.',
-          en: { title: 'Home Construction & Land Loan', sub: 'आवास तथा घडेरी ऋण', desc: 'Support for safe rural housing construction, renovation, or land purchase.', points: ['Longer tenure up to 10 years', 'Simple EMI monthly schedule', 'Minimal documentation'] },
-          ne: { title: 'आवास तथा घडेरी ऋण', sub: 'Home Loan', desc: 'सुरक्षित घर निर्माण, मर्मत वा घडेरी खरिदको लागि सहज किस्ताबन्दी ऋण।', points: ['१० वर्षसम्मको भुक्तानी अवधि', 'सरल मासिक EMI तालिका', 'न्यूनतम कागजात प्रक्रिया'] }
-        },
-        {
-          id: 'foreign-loan',
-          icon: 'plane',
-          rate: '14.0% p.a.',
-          en: { title: 'Foreign Employment Loan', sub: 'वैदेशिक रोजगार ऋण', desc: 'Ethical financing for youths heading abroad with verified labor permits, reducing informal debt.', points: ['Direct remittance repayment link', 'Fair cooperative rate', 'Quick processing'] },
-          ne: { title: 'वैदेशिक रोजगार ऋण', sub: 'Foreign Employment Loan', desc: 'श्रम स्वीकृति प्राप्त युवाहरूका लागि चर्को मिटरब्याजबाट जोगाउने सुलभ ऋण।', points: ['रेमिट्यान्सबाट सहज किस्ता भुक्तानी', 'सुलभ सहकारी ब्याजदर', 'छिटो प्रक्रिया'] }
-        },
-        {
-          id: 'edu-loan',
-          icon: 'book-open',
-          rate: '12.0% p.a.',
-          en: { title: 'Higher Education Loan', sub: 'उच्च शिक्षा ऋण', desc: 'Help students from Tamakoshi-3 pursue technical diplomas, nursing, or university degrees.', points: ['Interest-only grace period option', 'Parent/member co-sign', 'Direct fee payment support'] },
-          ne: { title: 'उच्च शिक्षा ऋण', sub: 'Education Loan', desc: 'तामाकोशी-३ का विद्यार्थीलाई प्राविधिक शिक्षा, नर्सिङ वा विश्वविद्यालय अध्ययनका लागि ऋण।', points: ['अध्ययन अवधिमा सहुलियत', 'अभिभावक जमानीमा उपलब्ध', 'शुल्क भुक्तानीमा सहजीकरण'] }
-        },
-        {
-          id: 'emergency-loan',
-          icon: 'zap',
-          rate: '12.0% p.a.',
-          en: { title: 'Emergency / Medical Loan', sub: 'आकस्मिक तथा स्वास्थ्य ऋण', desc: 'Same-day support for urgent family health or household emergencies.', points: ['Same-day disbursement', 'Up to 90% of member savings', 'Zero prepayment penalty'] },
-          ne: { title: 'आकस्मिक तथा स्वास्थ्य ऋण', sub: 'Emergency Loan', desc: 'परिवारको आकस्मिक स्वास्थ्य वा अत्यावश्यक कामका लागि सोही दिन उपलब्ध ऋण।', points: ['सोही दिन ऋण प्रवाह', 'बचतको ९०% सम्म तुरुन्तै', 'अग्रिम भुक्तानीमा शुल्क नलाग्ने'] }
-        }
-      ],
-      digital: [
-        {
-          id: 'remit-service',
-          icon: 'globe',
-          rate: 'Instant Payout',
-          en: { title: 'Domestic & International Remittance', sub: 'रेमिट्यान्स सेवा', desc: 'Receive money sent from abroad or Kathmandu right at our Jafe counter without traveling to Charikot.', points: ['Direct deposit to saving account', 'Zero pickup fee for receivers', 'Fast ID verification'] },
-          ne: { title: 'स्वदेशी तथा विदेशी रेमिट्यान्स', sub: 'Remittance Service', desc: 'विदेश वा काठमाडौंबाट पठाएको रकम चरिकोट नपुगी जफे कार्यालयबाटै तुरुन्तै बुझ्नुहोस्।', points: ['सिधै बचत खातामा जम्मा सुविधा', 'प्राप्तकर्तालाई कुनै शुल्क नलाग्ने', 'छिटो पहिचान प्रमाणीकरण'] }
-        },
-        {
-          id: 'sms-mobile',
-          icon: 'smartphone',
-          rate: '24/7 Alerts',
-          en: { title: 'SMS Alerts & Mobile Banking', sub: 'मोबाइल तथा SMS बैंकिङ', desc: 'Get instant SMS notifications on every deposit, withdrawal, and loan EMI payment.', points: ['Real-time balance alerts', 'Utility & top-up bill payments', 'Secure PIN protection'] },
-          ne: { title: 'मोबाइल तथा SMS बैंकिङ', sub: 'Mobile Banking', desc: 'प्रत्येक बचत, झिकी र ऋण किस्ताको जानकारी तुरुन्तै मोबाइल SMS मा प्राप्त गर्नुहोस्।', points: ['तुरुन्तै मौज्दात जानकारी', 'बिजुली, खानेपानी र रिचार्ज भुक्तानी', 'सुरक्षित PIN प्रणाली'] }
-        },
-        {
-          id: 'qr-pay',
-          icon: 'qr-code',
-          rate: 'Cashless',
-          en: { title: 'QR Merchant & Member Pay', sub: 'QR भुक्तानी सेवा', desc: 'Enable easy cashless payments for local Jafe shops, dairy collectors, and cooperative counters.', points: ['Instant settlement to coop account', 'Printed QR stand for local shops', 'No cash handling errors'] },
-          ne: { title: 'QR भुक्तानी सेवा', sub: 'QR Payment', desc: 'जफेका स्थानीय पसल, डेरी र सहकारी काउन्टरमा सरल नगदरहित भुक्तानी सुविधा।', points: ['सिधै सहकारी खातामा रकम जम्मा', 'पसलका लागि QR स्ट्यान्ड', 'नगद झन्झटबाट मुक्ति'] }
-        }
-      ]
+      savings: [{ icon: 'piggy-bank', titleKey: 'service_savings_title', descriptionKey: 'service_savings_desc' }],
+      loans: [{ icon: 'landmark', titleKey: 'service_loans_title', descriptionKey: 'service_loans_desc' }],
+      digital: [{ icon: 'circle-help', titleKey: 'service_other_title', descriptionKey: 'service_other_desc' }]
     };
-
-    const orgData = {
-      board: [
-        { initials: 'BP', nameEn: 'Bidur Pokhrel', nameNe: 'विदुर पोखरेल', roleEn: 'Chairperson', roleNe: 'अध्यक्ष', descEn: 'Board leadership & cooperative strategy', descNe: 'सञ्चालक समिति नेतृत्व तथा नीति निर्देशन' },
-        { initials: 'RP', nameEn: 'Rabindra Pokhrel', nameNe: 'रविन्द्र पोखरेल', roleEn: 'Vice-Chairperson', roleNe: 'उपाध्यक्ष', descEn: 'Member relations & committee oversight', descNe: 'सदस्य सम्बन्ध तथा समिति सहजीकरण' },
-        { initials: 'BP', nameEn: 'Badri Paudel', nameNe: 'बद्री पौडेल', roleEn: 'Secretary', roleNe: 'सचिव', descEn: 'AGM records, compliance & governance', descNe: 'साधारण सभा अभिलेख तथा सुशासन' },
-        { initials: 'BK', nameEn: 'Bhakta Kumari Karki', nameNe: 'भक्त कुमारी कार्की', roleEn: 'Joint Secretary', roleNe: 'सहसचिव', descEn: 'Documentation & member coordination', descNe: 'अभिलेख व्यवस्थापन तथा सदस्य समन्वय' },
-        { initials: 'RB', nameEn: 'Ramesh Bhujel', nameNe: 'रमेश भुजेल', roleEn: 'Treasurer', roleNe: 'कोषाध्यक्ष', descEn: 'Financial stewardship & annual budget', descNe: 'वित्तीय व्यवस्थापन तथा वार्षिक बजेट' },
-        { initials: 'RR', nameEn: 'Ram Bahadur Ray Chhetri', nameNe: 'रामबहादुर राय क्षेत्री', roleEn: 'Board Member', roleNe: 'सदस्य', descEn: 'Community outreach & governance', descNe: 'समुदाय समन्वय तथा सुशासन' },
-        { initials: 'TB', nameEn: 'Tara Kumari Bhandari', nameNe: 'ताराकुमारी भण्डारी', roleEn: 'Board Member', roleNe: 'सदस्य', descEn: 'Women & member empowerment', descNe: 'महिला तथा सदस्य सशक्तीकरण' },
-        { initials: 'SK', nameEn: 'Sita Karki', nameNe: 'सीता कार्की', roleEn: 'Board Member', roleNe: 'सदस्य', descEn: 'Saving mobilization & welfare', descNe: 'बचत परिचालन तथा सदस्य कल्याण' },
-        { initials: 'AT', nameEn: 'Aakriti Tamang', nameNe: 'आकृति तामाङ', roleEn: 'Board Member', roleNe: 'सदस्य', descEn: 'Youth & financial literacy', descNe: 'युवा तथा वित्तीय साक्षरता' },
-        { initials: 'GP', nameEn: 'Geeta Pokhrel', nameNe: 'गीता पोखरेल', roleEn: 'Board Member', roleNe: 'सदस्य', descEn: 'Local outreach & member support', descNe: 'स्थानीय समन्वय तथा सदस्य सहयोग' }
-      ],
-      supervisory: [
-        { initials: 'AC', roleEn: 'Coordinator', roleNe: 'संयोजक', descEn: 'Internal audit & PEARLS monitoring', descNe: 'आन्तरिक लेखापरीक्षण तथा अनुगमन' },
-        { initials: 'M1', roleEn: 'Committee Member', roleNe: 'सदस्य', descEn: 'Loan portfolio & compliance review', descNe: 'ऋण लगानी तथा नियम पालना समीक्षा' },
-        { initials: 'M2', roleEn: 'Committee Member', roleNe: 'सदस्य', descEn: 'Member grievance & transparency check', descNe: 'सदस्य गुनासो तथा पारदर्शिता जाँच' }
-      ],
-      management: [
-        { initials: 'MG', roleEn: 'Cooperative Manager', roleNe: 'व्यवस्थापक', descEn: 'Daily operations, strategy & reporting', descNe: 'दैनिक सञ्चालन, योजना तथा प्रतिवेदन' },
-        { initials: 'LO', roleEn: 'Credit & Loan Officer', roleNe: 'ऋण अधिकृत', descEn: 'Loan appraisal, EMI & field visits', descNe: 'ऋण मूल्याङ्कन, किस्ता र फिल्ड अनुगमन' },
-        { initials: 'AC', roleEn: 'Accountant / Teller', roleNe: 'लेखापाल / क्यासियर', descEn: 'Counter deposits, passbooks & remittance', descNe: 'काउन्टर बचत, पासबुक र रेमिट्यान्स' },
-        { initials: 'MR', roleEn: 'Market Representative', roleNe: 'बजार प्रतिनिधि', descEn: 'Daily saving collection across Tamakoshi-3', descNe: 'तामाकोशी-३ भरि दैनिक बचत संकलन' }
-      ]
-    };
-
-    const noticesData = [
-      {
-        id: 'n-kym',
-        type: 'notice',
-        date: '2083-08-15 BS',
-        badgeEn: 'Notice',
-        badgeNe: 'सूचना',
-        titleEn: 'Annual KYM (Know Your Member) Update Notice',
-        titleNe: 'वार्षिक सदस्य पहिचान (KYM) अद्यावधिक सूचना',
-        summaryEn: 'All members are requested to update their mobile number, nominee details, and citizenship records to ensure uninterrupted SMS alerts and dividend distribution.',
-        summaryNe: 'सबै सदस्यहरूलाई निरन्तर SMS अलर्ट र लाभांश वितरणको लागि मोबाइल नम्बर, इच्छाइएको व्यक्ति र नागरिकता विवरण अद्यावधिक गर्न अनुरोध गरिन्छ।',
-        bodyHtml: `<p><strong>Dear Valued Members of Tamakoshi-3,</strong></p><p>In accordance with Bagmati Province Cooperative Regulatory guidelines, all active shareholders are requested to verify and update their KYM (Know Your Member) profile.</p><ul class="list-disc pl-5 space-y-1"><li>Copy of Nepali Citizenship Certificate</li><li>Two recent passport-size photographs</li><li>Active mobile number for SMS banking alerts</li><li>Nominee (इच्छाइएको व्यक्ति) full name and relationship</li></ul><p>Please visit our Jafe office Sunday–Friday (10 AM – 5 PM). Online updates are not available through this website.</p>`
-      },
-      {
-        id: 'n-agm',
-        type: 'agm',
-        date: '2083-07-28 BS',
-        badgeEn: 'AGM & Report',
-        badgeNe: 'साधारण सभा',
-        titleEn: 'Annual General Meeting (AGM) & Audit Highlights — FY 2082/83',
-        titleNe: 'वार्षिक साधारण सभा तथा लेखापरीक्षण प्रतिवेदन सारांश २०८२/८३',
-        summaryEn: 'Summary of key resolutions, proposed share dividend, and community welfare fund allocations for Tamakoshi-3 members.',
-        summaryNe: 'तामाकोशी-३ का सदस्यहरूका लागि पारित मुख्य प्रस्तावहरू, शेयर लाभांश र सामुदायिक कल्याण कोषको विवरण।',
-        bodyHtml: `<p><strong>AGM Resolution Summary (Sample Template — Ready to Update):</strong></p><ul class="list-disc pl-5 space-y-1"><li>Approved audited financial statements for FY 2082/83.</li><li>Endorsed expanded Agriculture &amp; Livestock concessional loan window for Jafe farmers.</li><li>Allocated Member Welfare &amp; Financial Literacy budget for youth and women’s groups.</li><li>Adopted digital passbook SMS alert rollout across all Ward 3 toles.</li></ul>`
-      },
-      {
-        id: 'n-rate',
-        type: 'notice',
-        date: '2083-07-01 BS',
-        badgeEn: 'Notice',
-        badgeNe: 'सूचना',
-        titleEn: 'Revised Savings & Loan Interest Rate Schedule',
-        titleNe: 'परिमार्जित बचत तथा ऋण ब्याजदर तालिका',
-        summaryEn: 'Updated transparent interest rates for Regular Saving, Bal Bachat, Fixed Deposit, and Agriculture Loans effective this quarter.',
-        summaryNe: 'नियमित बचत, बाल बचत, मुद्दती निक्षेप र कृषि ऋणको अद्यावधिक ब्याजदर तालिका।',
-        bodyHtml: `<p><strong>Effective Illustrative Interest Schedule:</strong></p><table class="w-full text-left border border-gray-200 text-xs sm:text-sm mt-2"><thead class="bg-coop-50"><tr><th class="p-2 border-b">Product</th><th class="p-2 border-b">Rate (p.a.)</th></tr></thead><tbody><tr><td class="p-2 border-b">Regular Monthly Saving</td><td class="p-2 border-b font-semibold">8.50%</td></tr><tr><td class="p-2 border-b">Bal Bachat / Senior Citizen</td><td class="p-2 border-b font-semibold">9.25% – 9.50%</td></tr><tr><td class="p-2 border-b">Fixed Deposit (1–5 yrs)</td><td class="p-2 border-b font-semibold">Up to 10.50%</td></tr><tr><td class="p-2 border-b">Agriculture &amp; Livestock Loan</td><td class="p-2 border-b font-semibold">11.50%</td></tr><tr><td class="p-2">Micro-Enterprise Loan</td><td class="p-2 font-semibold">13.50%</td></tr></tbody></table>`
-      },
-      {
-        id: 'form-membership',
-        type: 'form',
-        printable: true,
-        date: 'Printable PDF',
-        badgeEn: 'Form',
-        badgeNe: 'फाराम',
-        titleEn: 'Membership & Share Application Form',
-        titleNe: 'सदस्यता तथा शेयर आवेदन फाराम',
-        summaryEn: 'Ready-to-print membership application form for residents of Tamakoshi Rural Municipality Ward No. 3, Dolakha.',
-        summaryNe: 'तामाकोशी गाउँपालिका वडा नं. ३, दोलखाका बासिन्दाका लागि प्रिन्ट गर्न मिल्ने सदस्यता आवेदन फाराम।',
-        bodyHtml: `<div class="border-2 border-coop-800 rounded-xl p-5 space-y-3"><div class="text-center border-b pb-3"><div class="font-extrabold text-base text-coop-950">VISION SAVING &amp; CREDIT CO-OPERATIVE LTD.</div><div class="text-xs text-gray-600">Tamakoshi Rural Municipality-3, Jafe, Dolakha, Bagmati Province</div><div class="font-bold text-sm mt-1 uppercase">Membership &amp; Share Application Form</div></div><div class="grid grid-cols-2 gap-3 text-xs pt-2"><div>Full Name: ___________________________</div><div>Date of Birth: _______________________</div><div>Citizenship No.: _____________________</div><div>Mobile No.: __________________________</div><div>Tole / Village: Tamakoshi-3, __________</div><div>Occupation: __________________________</div><div>Nominee Name: ________________________</div><div>Relationship: ________________________</div></div><div class="text-xs pt-2">Initial Share Quantity: _____ shares (NPR 100/share) &nbsp;|&nbsp; Saving Account Type: _____________________</div><div class="flex justify-between pt-8 text-xs"><div>Applicant Signature: ______________</div><div>Verified By (Coop Desk): ______________</div></div></div>`
-      },
-      {
-        id: 'form-kym',
-        type: 'form',
-        printable: true,
-        date: 'Printable PDF',
-        badgeEn: 'Form',
-        badgeNe: 'फाराम',
-        titleEn: 'KYM (Know Your Member) Update Form',
-        titleNe: 'सदस्य पहिचान (KYM) अद्यावधिक फाराम',
-        summaryEn: 'Standard Bagmati Province cooperative KYM form for updating member identity, phone, and nominee details.',
-        summaryNe: 'सदस्यको पहिचान, फोन नम्बर र इच्छाइएको व्यक्तिको विवरण अद्यावधिक गर्ने मानक KYM फाराम।',
-        bodyHtml: `<div class="border-2 border-coop-800 rounded-xl p-5 space-y-3"><div class="text-center border-b pb-3"><div class="font-extrabold text-base text-coop-950">VISION SAVING &amp; CREDIT CO-OPERATIVE LTD.</div><div class="text-xs text-gray-600">Tamakoshi-3, Jafe, Dolakha • Member KYM Update Form</div></div><div class="grid grid-cols-2 gap-3 text-xs pt-2"><div>Member ID / Passbook No.: ____________</div><div>Full Name: ___________________________</div><div>Father/Mother Name: __________________</div><div>Spouse Name: _________________________</div><div>Updated Mobile: ______________________</div><div>Permanent Address: Tamakoshi-3, Dolakha</div><div>Source of Income: ____________________</div><div>Nominee Name &amp; Phone: ________________</div></div><div class="flex justify-between pt-8 text-xs"><div>Member Signature: ________________</div><div>Officer Signature &amp; Stamp: ____________</div></div></div>`
-      },
-      {
-        id: 'form-loan',
-        type: 'form',
-        printable: true,
-        date: 'Printable PDF',
-        badgeEn: 'Form',
-        badgeNe: 'फाराम',
-        titleEn: 'Loan Application & Purpose Form',
-        titleNe: 'ऋण आवेदन तथा प्रयोजन फाराम',
-        summaryEn: 'Printable loan request form for Agriculture, Livestock, Micro-Enterprise, and Home loans.',
-        summaryNe: 'कृषि, पशुपालन, उद्यमशील र आवास ऋणका लागि प्रिन्ट गर्न मिल्ने आवेदन फाराम।',
-        bodyHtml: `<div class="border-2 border-coop-800 rounded-xl p-5 space-y-3"><div class="text-center border-b pb-3"><div class="font-extrabold text-base text-coop-950">VISION SAVING &amp; CREDIT CO-OPERATIVE LTD.</div><div class="text-xs text-gray-600">Tamakoshi-3, Jafe, Dolakha • Loan Application Form</div></div><div class="grid grid-cols-2 gap-3 text-xs pt-2"><div>Member Name: _________________________</div><div>Member ID: ___________________________</div><div>Loan Category: _______________________</div><div>Requested Amount (NPR): ______________</div><div>Proposed Tenure (Months): ____________</div><div>Loan Purpose: ________________________</div><div>Guarantor 1 Name &amp; ID: _______________</div><div>Guarantor 2 Name &amp; ID: _______________</div></div><div class="flex justify-between pt-8 text-xs"><div>Borrower Signature: ______________</div><div>Loan Committee Approval: ______________</div></div></div>`
-      }
-    ];
 
     // ---------- Application State ----------
     const state = {
       lang: 'en',
       activeServiceTab: 'savings',
-      activeOrgTab: 'board',
-      activeNoticeFilter: 'all',
       activeCalcTab: 'emi',
       savMode: 'monthly',
       emiChart: null,
       savChart: null,
+      modalOpener: null,
     };
 
     // ---------- Helpers ----------
@@ -1355,15 +1078,6 @@
       return (n < 0 ? '-NPR ' : 'NPR ') + rest + ',' + last3;
     }
 
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.add('hidden'), 3800);
-    }
-
     // ---------- Renderers ----------
     function applyLanguage() {
       const dict = i18n[state.lang];
@@ -1372,8 +1086,14 @@
         const key = el.getAttribute('data-i18n');
         if (dict[key]) el.textContent = dict[key];
       });
+      document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-aria-label');
+        if (dict[key]) el.setAttribute('aria-label', dict[key]);
+      });
       const btnEn = document.getElementById('lang-en');
       const btnNe = document.getElementById('lang-ne');
+      btnEn.setAttribute('aria-pressed', String(state.lang === 'en'));
+      btnNe.setAttribute('aria-pressed', String(state.lang === 'ne'));
       if (state.lang === 'en') {
         btnEn.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer bg-white text-coop-900';
         btnNe.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer text-coop-100 hover:text-white';
@@ -1382,7 +1102,6 @@
         btnEn.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold transition cursor-pointer text-coop-100 hover:text-white';
       }
       renderServices();
-      renderOrg();
       renderNotices();
       updateSavingsLabels();
     }
@@ -1390,83 +1109,37 @@
     function renderServices() {
       const grid = document.getElementById('services-grid');
       const items = servicesData[state.activeServiceTab] || [];
-      const ctaText = state.lang === 'en' ? 'Contact office' : 'कार्यालयमा सम्पर्क';
       grid.innerHTML = items.map((item) => {
-        const copy = item[state.lang];
+        const title = i18n[state.lang][item.titleKey];
+        const description = i18n[state.lang][item.descriptionKey];
         return `
-          <div class="card-lift bg-white rounded-2xl p-6 border border-coop-100 flex flex-col justify-between">
-            <div>
-              <div class="flex items-start justify-between gap-3 mb-4">
-                <div class="w-11 h-11 rounded-xl bg-coop-50 text-coop-700 flex items-center justify-center shrink-0">
-                  <i data-lucide="${item.icon}" class="w-5 h-5"></i>
-                </div>
-                <span class="text-xs font-bold bg-gold-50 text-gold-700 border border-gold-100 px-3 py-1 rounded-full">${item.rate}</span>
-              </div>
-              <h3 class="text-lg font-bold text-coop-950">${copy.title}</h3>
-              <div class="text-xs font-medium text-coop-600 mb-2">${copy.sub}</div>
-              <p class="text-sm text-gray-600 leading-relaxed mb-4">${copy.desc}</p>
-              <ul class="space-y-1.5 mb-5">
-                ${copy.points.map((pt) => `
-                  <li class="flex items-start gap-2 text-xs text-gray-700">
-                    <i data-lucide="check" class="w-3.5 h-3.5 text-coop-600 shrink-0 mt-0.5"></i>
-                    <span>${pt}</span>
-                  </li>
-                `).join('')}
-              </ul>
+          <div class="bg-white rounded-2xl p-6 border border-coop-100 flex flex-col justify-between">
+            <div class="w-11 h-11 rounded-xl bg-coop-50 text-coop-700 flex items-center justify-center mb-4" aria-hidden="true">
+              <i data-lucide="${item.icon}" class="w-5 h-5"></i>
             </div>
-            <button type="button" class="service-contact-btn w-full inline-flex items-center justify-center gap-1.5 bg-coop-50 hover:bg-coop-700 text-coop-800 hover:text-white font-semibold text-sm py-2.5 px-4 rounded-xl transition cursor-pointer">
-              <span>${ctaText}</span>
-              <i data-lucide="arrow-right" class="w-4 h-4"></i>
-            </button>
+            <h3 class="text-lg font-bold text-coop-950">${title}</h3>
+            <p class="text-sm text-gray-600 leading-relaxed mt-2 mb-5">${description}</p>
+            <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-semibold text-coop-700 hover:text-coop-900">
+              <span data-i18n="info_contact">${i18n[state.lang].info_contact}</span>
+              <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+            </a>
           </div>
         `;
       }).join('');
       lucide.createIcons();
     }
 
-    function renderOrg() {
-      const grid = document.getElementById('org-grid');
-      const members = orgData[state.activeOrgTab] || [];
-      grid.innerHTML = members.map((m) => {
-        const displayName = m.nameEn
-          ? `<div class="text-sm font-bold text-coop-950 mt-1">${state.lang === 'en' ? m.nameEn : m.nameNe}</div>`
-          : '';
-        return `
-        <div class="card-lift bg-coop-50/40 rounded-2xl p-5 border border-coop-100 text-center">
-          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-coop-700 to-coop-900 text-white font-extrabold text-base flex items-center justify-center mx-auto mb-3 shadow-sm">${m.initials}</div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-coop-700">${state.lang === 'en' ? m.roleEn : m.roleNe}</div>
-          ${displayName}
-          <p class="text-xs text-gray-600 mt-1.5">${state.lang === 'en' ? m.descEn : m.descNe}</p>
-        </div>
-      `;
-      }).join('');
-    }
-
     function renderNotices() {
       const grid = document.getElementById('notices-grid');
-      const list = state.activeNoticeFilter === 'all'
-        ? noticesData
-        : noticesData.filter((n) => n.type === state.activeNoticeFilter);
-      const readLabel = state.lang === 'en' ? 'Read / Preview' : 'पढ्नुहोस् / हेर्नुहोस्';
-      const printLabel = state.lang === 'en' ? 'Preview & Print' : 'फाराम हेर्नुहोस् र प्रिन्ट';
-      grid.innerHTML = list.map((n) => `
-        <div class="card-lift bg-white rounded-2xl p-6 border border-coop-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${n.type === 'form' ? 'bg-gold-50 text-gold-700' : 'bg-coop-50 text-coop-700'}">
-                ${state.lang === 'en' ? n.badgeEn : n.badgeNe}
-              </span>
-              <span class="text-xs text-gray-400 font-medium">${n.date}</span>
-            </div>
-            <h3 class="text-base font-bold text-coop-950 leading-snug mb-2">${state.lang === 'en' ? n.titleEn : n.titleNe}</h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">${state.lang === 'en' ? n.summaryEn : n.summaryNe}</p>
-          </div>
-          <button type="button" data-open-notice="${n.id}" class="notice-open-btn inline-flex items-center gap-1.5 text-sm font-semibold text-coop-700 hover:text-coop-900 cursor-pointer">
-            <i data-lucide="${n.printable ? 'printer' : 'file-text'}" class="w-4 h-4"></i>
-            <span>${n.printable ? printLabel : readLabel}</span>
-          </button>
+      grid.innerHTML = `
+        <div class="md:col-span-2 lg:col-span-3 rounded-2xl border border-coop-100 bg-white p-6 text-center">
+          <p class="text-sm text-gray-700">${i18n[state.lang].notices_empty}</p>
+          <a href="#contact" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-coop-700 hover:text-coop-900">
+            <span>${i18n[state.lang].info_contact}</span>
+            <i data-lucide="arrow-right" class="w-4 h-4" aria-hidden="true"></i>
+          </a>
         </div>
-      `).join('');
+      `;
       lucide.createIcons();
     }
 
@@ -1617,21 +1290,48 @@
       }
     }
 
-    // ---------- Modals ----------
+    // ---------- Modal ----------
     function openKYMModal() {
-      document.getElementById('kym-modal').classList.remove('hidden');
+      const modal = document.getElementById('kym-modal');
+      const activeElement = document.activeElement;
+      state.modalOpener = activeElement instanceof HTMLElement
+        ? (activeElement.closest('#mobile-menu') ? document.getElementById('btn-mobile-menu') : activeElement)
+        : null;
+      document.body.classList.add('overflow-hidden');
+      modal.classList.remove('hidden');
+      modal.querySelector('button').focus();
       lucide.createIcons();
     }
 
-    function openNoticeModal(id) {
-      const item = noticesData.find((n) => n.id === id);
-      if (!item) return;
-      document.getElementById('reader-badge').textContent = state.lang === 'en' ? item.badgeEn : item.badgeNe;
-      document.getElementById('reader-title').textContent = state.lang === 'en' ? item.titleEn : item.titleNe;
-      document.getElementById('reader-body').innerHTML = item.bodyHtml;
-      document.getElementById('btn-print-reader').classList.toggle('hidden', !item.printable);
-      document.getElementById('reader-modal').classList.remove('hidden');
-      lucide.createIcons();
+    function closeKYMModal() {
+      document.getElementById('kym-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (state.modalOpener && state.modalOpener.isConnected) state.modalOpener.focus();
+      state.modalOpener = null;
+    }
+
+    function handleModalKeydown(event) {
+      const modal = document.getElementById('kym-modal');
+      if (modal.classList.contains('hidden')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeKYMModal();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = Array.from(modal.querySelectorAll('button, a[href]'));
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (!first || !last) {
+        event.preventDefault();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
 
     // ---------- Event Wiring ----------
@@ -1643,6 +1343,7 @@
       // Language Switch
       document.getElementById('lang-en').addEventListener('click', () => { state.lang = 'en'; applyLanguage(); });
       document.getElementById('lang-ne').addEventListener('click', () => { state.lang = 'ne'; applyLanguage(); });
+      document.addEventListener('keydown', handleModalKeydown);
 
       // Mobile Menu
       const mobileMenu = document.getElementById('mobile-menu');
@@ -1650,11 +1351,13 @@
       mobileMenuButton.addEventListener('click', () => {
         const isOpen = mobileMenu.classList.toggle('hidden') === false;
         mobileMenuButton.setAttribute('aria-expanded', String(isOpen));
+        mobileMenuButton.setAttribute('aria-label', i18n[state.lang][isOpen ? 'menu_close' : 'menu_open']);
       });
       document.querySelectorAll('.mobile-nav-link').forEach((link) => {
         link.addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
           mobileMenuButton.setAttribute('aria-expanded', 'false');
+          mobileMenuButton.setAttribute('aria-label', i18n[state.lang].menu_open);
         });
       });
 
@@ -1663,6 +1366,7 @@
         document.getElementById(id).addEventListener('click', () => {
           mobileMenu.classList.add('hidden');
           mobileMenuButton.setAttribute('aria-expanded', 'false');
+          mobileMenuButton.setAttribute('aria-label', i18n[state.lang].menu_open);
           openKYMModal();
         });
       });
@@ -1670,14 +1374,9 @@
 
       document.querySelectorAll('.quick-action-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const action = btn.getAttribute('data-quick-action');
-          if (action === 'kym') openKYMModal();
-          if (action === 'form-membership') openNoticeModal('form-membership');
+          openKYMModal();
         });
       });
-
-      // Ticker click
-      document.getElementById('btn-ticker-open').addEventListener('click', () => openNoticeModal('n-kym'));
 
       // Service Tabs
       document.querySelectorAll('.service-tab-btn').forEach((btn) => {
@@ -1685,19 +1384,13 @@
           state.activeServiceTab = btn.getAttribute('data-service-tab');
           document.querySelectorAll('.service-tab-btn').forEach((b) => {
             const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
             b.className = active
               ? 'service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer bg-coop-700 text-white shadow-sm'
               : 'service-tab-btn px-4 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100';
           });
           renderServices();
         });
-      });
-
-      // Delegated Service Apply button
-      document.getElementById('services-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('.service-contact-btn');
-        if (!btn) return;
-        openKYMModal();
       });
 
       // Calculator Mode Switch
@@ -1709,6 +1402,8 @@
         state.activeCalcTab = 'emi';
         panelEmi.classList.remove('hidden');
         panelSav.classList.add('hidden');
+        tabEmi.setAttribute('aria-pressed', 'true');
+        tabSav.setAttribute('aria-pressed', 'false');
         tabEmi.className = 'flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer bg-white text-coop-800 border-b-2 border-coop-700';
         tabSav.className = 'flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer text-gray-600 hover:text-coop-800';
         updateEMI();
@@ -1717,40 +1412,27 @@
         state.activeCalcTab = 'savings';
         panelSav.classList.remove('hidden');
         panelEmi.classList.add('hidden');
+        tabSav.setAttribute('aria-pressed', 'true');
+        tabEmi.setAttribute('aria-pressed', 'false');
         tabSav.className = 'flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer bg-white text-coop-800 border-b-2 border-coop-700';
         tabEmi.className = 'flex-1 py-4 px-4 text-sm sm:text-base font-bold text-center transition cursor-pointer text-gray-600 hover:text-coop-800';
         updateSavings();
       });
 
-      // EMI Inputs & Presets
+      // EMI Inputs
       ['emi-amount', 'emi-rate', 'emi-months'].forEach((id) => {
         document.getElementById(id).addEventListener('input', updateEMI);
       });
-      const presets = { agri: 11.5, business: 13.5, home: 12.5, foreign: 14.0 };
-      document.querySelectorAll('.emi-preset-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const key = btn.getAttribute('data-emi-preset');
-          document.getElementById('emi-rate').value = presets[key];
-          document.querySelectorAll('.emi-preset-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'emi-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-coop-700 text-white border-coop-700'
-              : 'emi-preset-btn px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-white text-gray-700 border-gray-200 hover:border-coop-400';
-          });
-          updateEMI();
-        });
-      });
 
       document.getElementById('btn-toggle-schedule').addEventListener('click', () => {
-        document.getElementById('emi-schedule-wrap').classList.toggle('hidden');
+        const schedule = document.getElementById('emi-schedule-wrap');
+        const isOpen = schedule.classList.toggle('hidden') === false;
+        document.getElementById('btn-toggle-schedule').setAttribute('aria-expanded', String(isOpen));
       });
 
       document.getElementById('btn-apply-from-emi').addEventListener('click', () => {
-        const amt = document.getElementById('emi-amount-display').textContent;
-        const rate = document.getElementById('emi-rate-display').textContent;
-        document.getElementById('cf-topic').value = 'Agriculture & Livestock Loan';
-        document.getElementById('cf-msg').value = `I would like to inquire about a loan of ${amt} at ${rate} interest.`;
         document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-        showToast('Loan estimate pre-filled in the inquiry form below.');
+        document.getElementById('contact-title').focus({ preventScroll: true });
       });
 
       // Savings Inputs & Mode
@@ -1769,45 +1451,12 @@
         });
       });
 
-      // Governance Tabs
-      document.querySelectorAll('.org-tab-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.activeOrgTab = btn.getAttribute('data-org-tab');
-          document.querySelectorAll('.org-tab-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'org-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-coop-700 text-white shadow-sm'
-              : 'org-tab-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer text-coop-900 hover:bg-coop-100';
-          });
-          renderOrg();
-        });
-      });
-
-      // Notice Filters & Delegated Open
-      document.querySelectorAll('.notice-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          state.activeNoticeFilter = btn.getAttribute('data-notice-filter');
-          document.querySelectorAll('.notice-filter-btn').forEach((b) => {
-            b.className = b === btn
-              ? 'notice-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-coop-700 text-white'
-              : 'notice-filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer bg-white border border-coop-200 text-coop-900 hover:bg-coop-50';
-          });
-          renderNotices();
-        });
-      });
-      document.getElementById('notices-grid').addEventListener('click', (e) => {
-        const btn = e.target.closest('.notice-open-btn');
-        if (!btn) return;
-        openNoticeModal(btn.getAttribute('data-open-notice'));
-      });
-
       // KYM information modal
-      document.getElementById('btn-close-kym').addEventListener('click', () => document.getElementById('kym-modal').classList.add('hidden'));
-      document.getElementById('btn-done-kym').addEventListener('click', () => document.getElementById('kym-modal').classList.add('hidden'));
-
-      // Reader Modal Controls
-      document.getElementById('btn-close-reader').addEventListener('click', () => document.getElementById('reader-modal').classList.add('hidden'));
-      document.getElementById('btn-close-reader-bottom').addEventListener('click', () => document.getElementById('reader-modal').classList.add('hidden'));
-      document.getElementById('btn-print-reader').addEventListener('click', () => window.print());
+      document.getElementById('btn-close-kym').addEventListener('click', closeKYMModal);
+      document.getElementById('btn-done-kym').addEventListener('click', closeKYMModal);
+      document.getElementById('kym-modal').addEventListener('click', (event) => {
+        if (event.target === event.currentTarget) closeKYMModal();
+      });
 
       // FAQ Accordion
       document.querySelectorAll('.faq-toggle').forEach((btn) => {
@@ -1817,9 +1466,11 @@
           const icon = item.querySelector('.faq-icon');
           const isOpen = !body.classList.contains('hidden');
           document.querySelectorAll('.faq-body').forEach((b) => b.classList.add('hidden'));
+          document.querySelectorAll('.faq-toggle').forEach((toggle) => toggle.setAttribute('aria-expanded', 'false'));
           document.querySelectorAll('.faq-icon').forEach((ic) => ic.classList.remove('rotate-180'));
           if (!isOpen) {
             body.classList.remove('hidden');
+            btn.setAttribute('aria-expanded', 'true');
             icon.classList.add('rotate-180');
           }
         });

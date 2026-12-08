@@ -24,5 +24,8 @@ The workflow in `.github/workflows/pages.yml` builds and deploys `dist/` on push
 ## Before launch
 
 - The contact and KYM panels are intentionally informational only. They do not submit or store data. Do not collect identity or financial details until an approved, secure form service and privacy notice are configured.
-- Confirm all published rates, service descriptions, committee names, notices, affiliations, and regulatory claims with the cooperative.
-- The displayed rates and calculator results are illustrative, not offers or guarantees.
+- Confirm the office email, address, map result, and all other organization details with the cooperative.
+- Current rates, product details, eligibility, fees, office hours, governance information, notices, and official forms are intentionally not asserted here. Publish them only after the cooperative approves the exact content.
+- When publishing a notice or document, include its issue date and remove or clearly mark superseded material. Use only approved official documents; do not publish generated sample application forms.
+- Calculator inputs are user-adjustable examples, default to 0% interest, and do not include fees or other charges. Results are not offers or guarantees; members should use the cooperative's current written terms.
+- The Google Maps link searches the supplied general address; it is not a verified office pin. Confirm the location before publishing precise directions.
